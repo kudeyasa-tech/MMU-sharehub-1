@@ -1,0 +1,53 @@
+/* MMU ShareHub — Clothing page styles.
+   Shared site styles (header, nav, footer, base typography) stay in styles.css. */
+
+#clothing {
+  padding: 40px 0 64px;
+}
+
+#clothing h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+}
+
+#clothing > p {
+  max-width: 620px;
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+  font-size: .94rem;
+}
+
+#clothing article {
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+#clothing article h2 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+#clothing article p {
+  margin-bottom: 3px;
+  color: var(--ink-soft);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+#clothing hr {
+  margin: 26px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  #clothing {
+    padding: 28px 0 48px;
+  }
+
+  #clothing article {
+    padding: 16px 18px;
+  }
+}

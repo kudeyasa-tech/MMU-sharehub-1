@@ -1,0 +1,20 @@
+/* MMU ShareHub — Other page styles.
+   Shared site styles (header, nav, footer, cards) stay in styles.css. */
+
+.other-grid .note-card {
+  border-top: 3px solid var(--stamp);
+}
+
+.other-grid .note-card__title {
+  font-size: 1.05rem;
+}
+
+.other-share {
+  margin: 28px 0 56px;
+}
+
+.other-share p {
+  max-width: 520px;
+  color: var(--ink-soft);
+  font-size: .86rem;
+}
