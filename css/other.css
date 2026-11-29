@@ -1,20 +1,331 @@
 /* MMU ShareHub — Other page styles.
-   Shared site styles (header, nav, footer, cards) stay in styles.css. */
+   Shared chrome and design tokens come from styles.css. */
 
-.other-grid .note-card {
-  border-top: 3px solid var(--stamp);
+#other {
+  padding: 34px 0 56px;
 }
 
-.other-grid .note-card__title {
-  font-size: 1.05rem;
+#other .oth-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
-.other-share {
-  margin: 28px 0 56px;
+#other .oth-title {
+  margin: 0 0 8px;
+  font: 600 clamp(1.6rem, 2.8vw, 2rem)/1.15 var(--font-display);
+  letter-spacing: -0.025em;
 }
 
-.other-share p {
-  max-width: 520px;
+#other .oth-sub {
+  max-width: 62ch;
+  margin: 0;
   color: var(--ink-soft);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+/* Category tabs */
+#other .oth-tabs-wrap {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#other .oth-tabs-wrap::-webkit-scrollbar { display: none; }
+
+#other .oth-tabs {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+
+#other .oth-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#other .oth-tab:hover { color: var(--stamp); }
+#other .oth-tab[aria-selected="true"] {
+  color: var(--stamp);
+  border-bottom-color: var(--pen);
+}
+
+#other .oth-count {
+  padding: 1px 7px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--stamp);
+  font-size: .68rem;
+}
+#other .oth-tab[aria-selected="true"] .oth-count { border-color: var(--stamp); }
+
+/* Search and availability filters */
+#other .oth-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+#other .oth-search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+#other .oth-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  stroke: var(--muted);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+#other .oth-search input {
+  width: 100%;
+  padding: 9px 12px 9px 38px;
+  border: 1px solid var(--rule-dark);
+  background: var(--sheet);
+  color: var(--ink);
   font-size: .86rem;
+}
+#other .oth-search input::placeholder { color: #8d8779; }
+
+#other .oth-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#other .oth-chip {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid var(--rule-dark);
+  background: var(--sheet);
+  color: var(--ink-soft);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#other .oth-chip:hover { border-color: var(--stamp); color: var(--stamp); }
+#other .oth-chip[aria-pressed="true"] {
+  border-color: var(--stamp);
+  background: var(--stamp);
+  color: var(--sheet);
+}
+
+#other button:focus-visible,
+#other input:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+#other .oth-desc {
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+/* Listings */
+#other .oth-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+#other .oth-empty {
+  grid-column: 1 / -1;
+  padding: 44px 18px;
+  border: 1px dashed var(--rule-dark);
+  background: var(--sheet);
+  color: var(--muted);
+  text-align: center;
+  font-size: .88rem;
+}
+#other .oth-empty strong { display: block; margin-bottom: 6px; color: var(--ink); font-family: var(--font-display); font-size: 1.05rem; }
+#other .oth-empty a { color: var(--stamp); font-weight: 600; border-bottom: 1px solid var(--stamp); }
+
+#other .oth-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  transition: border-color .16s, box-shadow .16s;
+}
+#other .oth-card:hover {
+  border-color: var(--stamp);
+  box-shadow: 4px 4px 0 var(--paper-deep);
+}
+
+#other .oth-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--rule) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  color: var(--rule-dark);
+}
+#other .oth-img svg {
+  width: 44px;
+  height: 44px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#other .oth-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#other .oth-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  background: var(--sheet);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#other .oth-badge.is-free { color: var(--success); }
+#other .oth-badge.is-exchange { color: var(--stamp); }
+#other .oth-badge.is-both { color: var(--pen); }
+
+#other .oth-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+#other .oth-name {
+  margin: 0;
+  font: 600 1.05rem/1.3 var(--font-display);
+  letter-spacing: -.02em;
+}
+#other .oth-text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+#other .oth-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .78rem;
+}
+#other .oth-cond {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+#other .oth-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+#other .oth-dots i {
+  width: 7px;
+  height: 7px;
+  background: var(--rule);
+}
+#other .oth-dots i.on { background: var(--pen); }
+#other .oth-want { color: var(--muted); }
+#other .oth-want b { color: var(--ink); font-weight: 600; }
+
+#other .oth-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+#other .oth-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: var(--stamp);
+  color: var(--sheet);
+  font-size: .74rem;
+  font-weight: 700;
+}
+#other .oth-who {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+#other .oth-who strong {
+  display: block;
+  font-size: .82rem;
+}
+#other .oth-who span {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* How sharing works */
+.oth-guidance {
+  padding: 42px 0 46px;
+  border-top: 1px solid var(--rule);
+}
+.oth-guidance__intro h2 {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+.oth-guidance__intro p {
+  max-width: 56ch;
+  margin-top: 7px;
+  color: var(--ink-soft);
+  font-size: .88rem;
+}
+.oth-guidance .steps-grid { margin-top: 28px; }
+
+.oth-cta { margin-bottom: 60px; }
+
+@media (max-width: 600px) {
+  #other { padding: 26px 0 44px; }
+  #other .oth-grid { grid-template-columns: 1fr; gap: 16px; }
+  #other .oth-head > .btn { width: 100%; }
+  #other .oth-search { max-width: none; flex-basis: 100%; }
+  .oth-guidance { padding: 34px 0 38px; }
+  .oth-cta { margin-bottom: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #other .oth-card { transition: none; }
 }

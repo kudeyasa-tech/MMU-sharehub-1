@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse miscellaneous items shared by the MMU ShareHub community.">
+  <meta name="description" content="Browse everyday items, bags, dorm essentials and more shared by the MMU ShareHub community. Filter by category and availability.">
   <meta name="theme-color" content="#183a5a">
   <title>Other — MMU ShareHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,87 +64,73 @@
             <h1 id="other-title">Other things worth sharing.</h1>
             <p>Not a book, not stationery, not electronics or clothing — this is the shelf for everything else students pass on to each other.</p>
           </div>
-          <div class="page-hero__aside">Community items</div>
+          <div class="page-hero__aside" data-other-count>Community shelf</div>
         </div>
       </div>
     </section>
 
     <div class="container">
-      <section class="notes-grid other-grid" aria-label="Other shared items">
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">OTHER</span>
-            <span class="note-card__size">Available</span>
+      <section id="other" aria-labelledby="other-listings-title">
+        <header class="oth-head">
+          <div>
+            <h2 class="oth-title" id="other-listings-title">Browse the shelf</h2>
+            <p class="oth-sub">Every item below is shared by an MMU student. Check the condition, see whether it is free or open to an exchange, then get in touch.</p>
           </div>
-          <div class="note-card__body">
-            <div class="note-card__tags">
-              <span class="tag">Other</span>
-              <span class="tag tag--subtle">Campus</span>
-            </div>
-            <h2 class="note-card__title">Canvas tote bag</h2>
-            <p class="note-card__description">A sturdy bag for carrying books between classes. Lightly used and still in good condition.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-          </div>
-          <div class="note-card__meta">
-            <span class="avatar avatar--tone-1" aria-hidden="true">MM</span>
-            <span class="note-card__uploader">
-              <small>Shared by</small>
-              <strong>MMU student</strong>
-            </span>
-          </div>
-        </article>
+          <a class="btn btn-primary btn-sm" href="upload.html">Post an item</a>
+        </header>
 
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">OTHER</span>
-            <span class="note-card__size">Available</span>
-          </div>
-          <div class="note-card__body">
-            <div class="note-card__tags">
-              <span class="tag">Other</span>
-              <span class="tag tag--subtle">Campus</span>
-            </div>
-            <h2 class="note-card__title">Insulated water bottle</h2>
-            <p class="note-card__description">Keeps drinks cold through a long lecture. Clean, with no leaks or dents.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-          </div>
-          <div class="note-card__meta">
-            <span class="avatar avatar--tone-2" aria-hidden="true">MM</span>
-            <span class="note-card__uploader">
-              <small>Shared by</small>
-              <strong>MMU student</strong>
-            </span>
-          </div>
-        </article>
+        <div class="oth-tabs-wrap">
+          <div class="oth-tabs" role="tablist" aria-label="Other categories" id="oth-tabs"></div>
+        </div>
 
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">OTHER</span>
-            <span class="note-card__size">Available</span>
-          </div>
-          <div class="note-card__body">
-            <div class="note-card__tags">
-              <span class="tag">Other</span>
-              <span class="tag tag--subtle">Campus</span>
-            </div>
-            <h2 class="note-card__title">Compact umbrella</h2>
-            <p class="note-card__description">Small enough for a backpack and handy during sudden rain between blocks.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-          </div>
-          <div class="note-card__meta">
-            <span class="avatar avatar--tone-3" aria-hidden="true">MM</span>
-            <span class="note-card__uploader">
-              <small>Shared by</small>
-              <strong>MMU student</strong>
-            </span>
-          </div>
-        </article>
+        <div class="oth-tools">
+          <label class="oth-search">
+            <span class="sr-only">Search listings</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <input type="search" id="oth-q" placeholder="Search this shelf" autocomplete="off">
+          </label>
+          <div class="oth-chips" id="oth-chips" role="group" aria-label="Availability"></div>
+        </div>
+
+        <p class="oth-desc" id="oth-desc" aria-live="polite"></p>
+        <div class="oth-grid" id="oth-grid" role="tabpanel" aria-labelledby="other-listings-title"></div>
       </section>
 
-      <div class="empty-state other-share">
-        <p>Have something that doesn't fit the other shelves? Add it here so another student can find it.</p>
-        <a class="btn btn-primary" href="upload.html">Share an item</a>
-      </div>
+      <section class="oth-guidance" aria-labelledby="oth-guidance-title">
+        <div class="oth-guidance__intro">
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Good to know</span>
+          <h2 id="oth-guidance-title">How sharing works</h2>
+          <p>A few simple habits keep the shelf useful for everyone.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num">01</span>
+            <h3>Find something useful</h3>
+            <p>Use the category tabs and search box to narrow the shelf down to what you actually need.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">02</span>
+            <h3>Check the details</h3>
+            <p>Every listing shows its condition and whether it is free to take or open to an exchange.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">03</span>
+            <h3>Arrange a handover</h3>
+            <p>Contact the sharer, agree on a safe campus meet-up, and give the item a second semester.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="cta-band oth-cta" aria-labelledby="oth-cta-title">
+        <div>
+          <span class="eyebrow">Pass it on</span>
+          <h2 id="oth-cta-title">Got something that doesn't fit anywhere else?</h2>
+          <p>Add it to the Other shelf so another student can find it — one item is all it takes.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn-white" href="upload.html">Share an item</a>
+        </div>
+      </section>
     </div>
   </main>
 
