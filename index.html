@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A student-run library of MMU exam notes, summaries and revision packs. Browse free, preview first, then download.">
+  <meta name="description" content="MMU ShareHub is a student-run hub for exam notes, reference books, clothing and other things worth passing on. Browse free, preview first, then share your own.">
   <meta name="theme-color" content="#183a5a">
-  <meta property="og:title" content="MMU ShareHub — notes worth passing on">
-  <meta property="og:description" content="Exam notes written by students who sat the paper.">
+  <meta property="og:title" content="MMU ShareHub — good things worth passing on">
+  <meta property="og:description" content="Notes, books, clothing and more — shared by MMU students, for MMU students.">
   <meta property="og:type" content="website">
-  <title>MMU ShareHub — notes worth passing on</title>
+  <title>MMU ShareHub — good things worth passing on</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +34,7 @@
           <a class="nav-link" href="index.html" data-page="home">Home</a>
           <a class="nav-link" href="browse.html" data-page="browse">Browse notes</a>
           <a class="nav-link" href="reference-books.html" data-page="reference-books">Reference Books</a>
+          <a class="nav-link" href="stationery.html" data-page="stationery">Stationery</a>
           <a class="nav-link" href="clothing.html" data-page="clothing">Clothing</a>
           <a class="nav-link" href="other.html" data-page="other">Other</a>
         </div>
@@ -59,46 +60,41 @@
         <div class="hero__copy">
           <span class="kicker"><span class="kicker__mark" aria-hidden="true"></span> Made at MMU, for MMU students</span>
 
-          <h1 id="hero-title">Good notes deserve a <span class="circled">second semester.</span></h1>
+          <h1 id="hero-title">Good things deserve a <span class="circled">second semester.</span></h1>
 
-          <p class="hero__lede">MMU ShareHub is a small library of exam notes, summaries and revision packs. Students who sat the paper put them here. You can read them before you download, and you do not need an account to look.</p>
+          <p class="hero__lede">MMU ShareHub is the shelf where students pass things on: exam notes, reference books, clothing and the bits and pieces that do not fit anywhere else. Have a look around — you do not need an account to browse.</p>
 
-          <form class="hero-search" action="browse.html" method="get" role="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <label class="sr-only" for="hero-search-input">Search notes</label>
-            <input id="hero-search-input" type="search" name="q" placeholder="Try database systems or accounting">
-            <button class="btn btn-primary" type="submit">Search notes</button>
-          </form>
-
-          <div class="popular-searches">
-            <span>Popular:</span>
-            <a href="browse.html?q=Data%20Structures">Data Structures</a>
-            <a href="browse.html?q=Financial%20Accounting">Accounting</a>
-            <a href="browse.html?q=UI%2FUX">UI/UX</a>
+          <div class="hero__actions">
+            <a class="btn btn-primary btn-lg" href="#explore">Explore the hub</a>
+            <a class="btn btn-ghost btn-lg" href="browse.html">Browse notes</a>
           </div>
 
           <ul class="hero__proof" aria-label="What you can count on">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Free to use</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> No sign-up to browse</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> 20 MB per file</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Notes, books, clothing &amp; more</li>
           </ul>
         </div>
 
         <div class="reserve-card" aria-hidden="true">
           <div class="reserve-card__head">
-            <span>Reserve slip · MMU library</span>
+            <span>Community shelf · MMU ShareHub</span>
             <span>Form 7b</span>
           </div>
           <div class="reserve-card__body">
-            <span class="reserve-card__stamp">Past paper</span>
-            <p class="reserve-card__course">Year 2 · Computing</p>
-            <h2 class="reserve-card__title">Data Structures<br>Made Simple</h2>
+            <span class="reserve-card__stamp">Pass it on</span>
+            <p class="reserve-card__course">Open to every student</p>
+            <h2 class="reserve-card__title">Notes, books,<br>clothes &amp; more.</h2>
             <div class="reserve-card__underline"></div>
-            <p class="reserve-card__scribble">graphs are here! check p.12</p>
-            <div class="reserve-card__lines"><span></span><span></span><span></span></div>
+            <ul class="shelf-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Study notes &amp; past papers</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Free reference books</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Clothing from the community</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Everything else worth sharing</li>
+            </ul>
             <div class="reserve-card__foot">
-              <span>Borrower <strong>Aisyah R.</strong></span>
-              <span>Due <strong>19 Nov</strong></span>
+              <span>Shared by <strong>students</strong></span>
+              <span>Kept <strong>free</strong></span>
             </div>
           </div>
         </div>
@@ -108,27 +104,102 @@
     <div class="container">
       <ul class="rules-strip" aria-label="ShareHub at a glance">
         <li class="rules-strip__item">
-          <strong>Student-written</strong>
-          <span>Notes come from people who took the unit. Not from a publisher.</span>
+          <strong>Student-run</strong>
+          <span>Made by people who actually sat the paper and used the book. Not by a publisher.</span>
         </li>
         <li class="rules-strip__item">
-          <strong>20 MB, no exceptions</strong>
-          <span>PDF, Word, PowerPoint, text and images. Everything else is turned away at the door.</span>
+          <strong>One hub, many shelves</strong>
+          <span>Notes, reference books, clothing and a place for everything else.</span>
         </li>
         <li class="rules-strip__item">
           <strong>Nothing to pay</strong>
-          <span>No ads, no subscription, no paywall. One student runs this.</span>
+          <span>No ads, no subscription, no paywall. Look first, share when you are ready.</span>
         </li>
       </ul>
     </div>
 
-    <section class="section" aria-labelledby="recent-heading">
+    <section class="section" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Pick a shelf</span>
+            <h2 id="explore-heading">Explore the hub</h2>
+            <p>Every corner of ShareHub is one click away. Start wherever you need to.</p>
+            <span class="pen-line" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="hub-grid">
+          <a class="hub-card" href="browse.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>
+            </span>
+            <span class="hub-card__label">Study library</span>
+            <h3>Browse notes</h3>
+            <p>Exam notes, summaries and revision packs written by students who sat the paper.</p>
+            <span class="hub-card__link">Search the notes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+
+          <a class="hub-card" href="reference-books.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg>
+            </span>
+            <span class="hub-card__label">Reading room</span>
+            <h3>Reference books</h3>
+            <p>Free books for computing, mathematics, engineering and business. A fresh angle on your unit.</p>
+            <span class="hub-card__link">Explore books <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+
+          <a class="hub-card" href="clothing.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3-2 2h-4L8 3Z"/></svg>
+            </span>
+            <span class="hub-card__label">Community shelf</span>
+            <h3>Clothing</h3>
+            <p>Jackets, shirts and other pieces students pass on instead of throwing away.</p>
+            <span class="hub-card__link">See the clothes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+
+          <a class="hub-card" href="other.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-4h14l2 4M9 12h6"/></svg>
+            </span>
+            <span class="hub-card__label">Miscellaneous</span>
+            <h3>Other</h3>
+            <p>Bags, bottles, umbrellas — the useful little things that do not belong on any other shelf.</p>
+            <span class="hub-card__link">Have a look <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+
+          <a class="hub-card" href="upload.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+            </span>
+            <span class="hub-card__label">Contribute</span>
+            <h3>Upload</h3>
+            <p>Add your own notes or share something with the community. PDFs, slides, images and more.</p>
+            <span class="hub-card__link">Share something <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+
+          <a class="hub-card" href="profile.html">
+            <span class="hub-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            </span>
+            <span class="hub-card__label">Your account</span>
+            <h3>My shelf</h3>
+            <p>See what you have shared, manage your uploads and pick up where you left off.</p>
+            <span class="hub-card__link">Open your profile <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="recent-heading">
       <div class="container">
         <div class="section-heading">
           <div>
             <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Fresh from the shelf</span>
-            <h2 id="recent-heading">Recently shared <span class="preview-pill">Sample notes</span></h2>
-            <p>Nine sample notes are loaded so you can see how the library looks before anyone uploads a file.</p>
+            <h2 id="recent-heading">Recently shared notes <span class="preview-pill">Sample notes</span></h2>
+            <p>A quick look at the study shelf. These sample notes show how the library works before anyone uploads a file.</p>
             <span class="pen-line" aria-hidden="true"></span>
           </div>
           <a class="text-link" href="browse.html">
@@ -145,31 +216,31 @@
       </div>
     </section>
 
-    <section class="section section--white" aria-labelledby="how-heading">
+    <section class="section section--tight" aria-labelledby="how-heading">
       <div class="container">
         <div class="section-heading">
           <div>
             <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> How it works</span>
             <h2 id="how-heading">Three steps. Less panic.</h2>
-            <p>The library is deliberately boring to use. Find a note, look inside, and leave one of your own when you are done.</p>
+            <p>The hub is deliberately boring to use. Find something, look inside, and leave something of your own when you are done.</p>
           </div>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <span class="step-card__num" aria-hidden="true">01</span>
-            <h3>Find your unit</h3>
-            <p>Search by subject, faculty or year. You can also type the name of the student who shared it. No account needed for any of this.</p>
+            <h3>Find what you need</h3>
+            <p>Browse notes, books, clothing or the odd bits and pieces. Search by subject, or just have a look around. No account needed.</p>
           </article>
           <article class="step-card">
             <span class="step-card__num" aria-hidden="true">02</span>
-            <h3>Open the file first</h3>
-            <p>Preview opens in a new tab. Check that the note covers your syllabus before you pull it onto your laptop.</p>
+            <h3>Check it first</h3>
+            <p>Open the preview or read the description before you rely on it. Every shelf tells you what you are getting.</p>
           </article>
           <article class="step-card">
             <span class="step-card__num" aria-hidden="true">03</span>
-            <h3>Leave yours behind</h3>
-            <p>Log in, upload the tidy version of your notes, and add a title a stranger can understand. That is the whole trade.</p>
+            <h3>Pass it on</h3>
+            <p>Log in, add something of your own and give the next student a head start. That is the whole idea.</p>
           </article>
         </div>
       </div>
@@ -180,8 +251,8 @@
         <div class="cta-band">
           <div>
             <span class="eyebrow">Pay it forward</span>
-            <h2 id="cta-heading">Your notes could save someone a week of panic.</h2>
-            <p>You already did the hard work. Upload the clean version, add a short description, and let the next batch find it.</p>
+            <h2 id="cta-heading">The next student could really use what you have.</h2>
+            <p>A tidy set of notes, a book you loved, a jacket you outgrew — if it helps someone, it belongs on the shelf.</p>
           </div>
           <div class="cta-band__actions">
             <a class="btn btn-white btn-lg" href="register.html">Create free account</a>
@@ -200,9 +271,26 @@
             <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
             <span class="brand-name">MMU <span>ShareHub</span></span>
           </a>
-          <p>A student-run note library built to keep good study material moving forward instead of disappearing after the semester ends.</p>
+          <p>A student-run hub built to keep good study material and everyday essentials moving forward instead of disappearing after the semester ends.</p>
           <span class="footer-note">Student-made · Not an MMU service</span>
         </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <a href="browse.html">Browse notes</a>
+            <a href="reference-books.html">Reference books</a>
+            <a href="clothing.html">Clothing</a>
+            <a href="other.html">Other</a>
+          </div>
+          <div>
+            <h2>Your account</h2>
+            <a href="login.html">Log in</a>
+            <a href="register.html">Join free</a>
+            <a href="upload.html">Upload</a>
+            <a href="profile.html">My shelf</a>
+          </div>
+        </nav>
       </div>
 
       <div class="footer-disclaimer">
