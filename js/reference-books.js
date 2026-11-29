@@ -199,16 +199,7 @@ grid.addEventListener('click', event => {
 });
 window.addEventListener('storage', event => { if (event.key === storageKey || event.key === null) { try { saved = readBookmarks(event.newValue); render({ historyMode: null }); } catch { /* Ignore malformed external storage. */ } } });
 window.addEventListener('popstate', () => { readView(); render({ historyMode: null }); });
-const menu = document.querySelector('.menu-toggle');
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  document.querySelector('#site-nav').classList.toggle('is-open', open);
-}
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-const compactNavigation = window.matchMedia('(max-width: 760px)');
-compactNavigation.addEventListener('change', () => setMenu(false));
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
+// Mobile navigation is handled by the shared js/main.js on every page.
 document.querySelector('#year').textContent = new Date().getFullYear();
 readView();
 render();
