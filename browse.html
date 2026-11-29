@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Search and filter student-shared MMU notes by subject, faculty and year. Preview before you download.">
+  <meta name="description" content="Search and filter student-shared study material by subject, faculty and year. Preview before you download.">
   <meta name="theme-color" content="#183a5a">
-  <title>Browse notes — MMU ShareHub</title>
+  <title>Browse the shelf — MMU ShareHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <div class="nav-links">
           <a class="nav-link" href="index.html" data-page="home">Home</a>
-          <a class="nav-link" href="browse.html" data-page="browse">Browse notes</a>
+          <a class="nav-link" href="browse.html" data-page="browse">Browse the shelf</a>
           <a class="nav-link" href="reference-books.html" data-page="reference-books">Reference Books</a>
           <a class="nav-link" href="stationery.html" data-page="stationery">Stationery</a>
           <a class="nav-link" href="electronic-accessories.html" data-page="electronic-accessories">Electronic Accessories</a>
@@ -42,7 +42,7 @@
           <a class="nav-link" href="upload.html" data-page="upload">Upload</a>
           <a class="nav-link nav-account" href="profile.html" data-page="profile">
             <span class="avatar nav-account__avatar" data-user-avatar aria-hidden="true">?</span>
-            <span class="nav-account__name" data-user-name>My notes</span>
+            <span class="nav-account__name" data-user-name>My shelf</span>
           </a>
           <button class="btn btn-ghost btn-sm" type="button" data-logout>Log out</button>
         </div>
@@ -54,21 +54,21 @@
     <section class="page-hero" aria-labelledby="browse-title">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Browse notes</span>
+          <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Browse the shelf</span>
         </nav>
 
         <div class="page-hero__row">
           <div>
             <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The study library</span>
-            <h1 id="browse-title">Find the notes for your paper.</h1>
+            <h1 id="browse-title">Find what you need for your paper.</h1>
             <p>Search by subject, faculty, year or the name on the upload. Your filters live in the address bar, so you can paste the link into a group chat.</p>
           </div>
-          <div class="page-hero__aside">Nine sample notes</div>
+          <div class="page-hero__aside">Nine sample listings</div>
         </div>
 
         <form class="search-bar" id="browse-search-form" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="sr-only" for="note-search">Search notes by title, subject or uploader</label>
+          <label class="sr-only" for="note-search">Search the shelf by title, subject or uploader</label>
           <input id="note-search" type="search" placeholder="Title, subject, faculty or uploader…" autocomplete="off">
           <button class="btn btn-primary" type="submit">Search</button>
         </form>
@@ -140,12 +140,12 @@
             <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
             <span class="brand-name">MMU <span>ShareHub</span></span>
           </a>
-          <p>A student-run note library built to keep good study material moving forward instead of disappearing after the semester ends.</p>
+          <p>A student-run sharing hub where MMU students pass on notes, books, stationery, clothes and the bits and pieces that deserve a second semester.</p>
           <span class="footer-note">Student-made · Not an MMU service</span>
         </div>
       </div>
       <div class="footer-disclaimer">
-        <strong>Disclaimer:</strong> MMU ShareHub is a student-run platform. Users are solely responsible for the content they upload. Please ensure you have the right to share any notes or materials, and do not upload copyrighted exam papers, confidential university materials, or plagiarized content. We reserve the right to remove any content that violates these guidelines.
+        <strong>Disclaimer:</strong> MMU ShareHub is a student-run platform. Users are solely responsible for the content they upload. Please ensure you have the right to share any notes, books, items or materials, and do not upload copyrighted exam papers, confidential university materials, or plagiarized content. We reserve the right to remove any content that violates these guidelines.
       </div>
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> MMU ShareHub. Built for students.</p>
