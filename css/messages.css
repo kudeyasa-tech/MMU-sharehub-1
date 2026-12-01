@@ -1,0 +1,240 @@
+/* MMU ShareHub — Messages page styles. Shared chrome comes from styles.css. */
+
+.messages-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 18px;
+  margin: 26px 0;
+  min-height: 480px;
+}
+
+.conversations,
+.thread {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.conversations__head,
+.new-conversation__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--stamp);
+}
+
+.conversations__head h2,
+.new-conversation__head h2 {
+  font-size: 1.05rem;
+}
+
+.conversation-list {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.conversation-item {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation-item:hover { background: var(--paper); }
+
+.conversation-item[aria-current="true"] {
+  background: var(--paper-deep);
+  box-shadow: inset 3px 0 0 var(--pen);
+}
+
+.conversation-item strong {
+  display: block;
+  font-size: .88rem;
+}
+
+.conversation-item span {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-empty {
+  padding: 28px 18px;
+  color: var(--muted);
+  font-size: .84rem;
+  text-align: center;
+}
+
+.messages-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  padding: 40px 22px;
+  text-align: center;
+}
+
+.messages-empty h2 {
+  font: 600 1.3rem/1.2 var(--font-display);
+}
+
+.messages-empty p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+}
+
+.thread__head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.thread__head h2 {
+  font: 600 1.1rem/1.3 var(--font-display);
+}
+
+.thread__head p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+.thread__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 300px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--paper);
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 10px 13px;
+  border: 1px solid var(--rule-dark);
+  background: var(--sheet);
+  line-height: 1.55;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble--mine {
+  align-self: flex-end;
+  border-color: var(--stamp);
+  background: var(--stamp);
+  color: var(--sheet);
+}
+
+.bubble__meta {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .64rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.bubble--mine .bubble__meta { color: #c9d9e5; }
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.composer textarea {
+  flex: 1;
+  min-height: 74px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-dark);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: .86rem;
+  resize: vertical;
+}
+
+.composer textarea:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.new-conversation {
+  margin: 26px 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.new-conversation form {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.messages-field {
+  display: grid;
+  gap: 6px;
+  max-width: 520px;
+}
+
+.messages-field label {
+  color: var(--ink-soft);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.messages-field label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.messages-field input,
+.messages-field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .86rem;
+}
+
+.messages-status:empty { display: none; }
+
+.messages-status {
+  margin: 0 0 30px;
+  color: var(--pen);
+  font-size: .82rem;
+}
+
+@media (max-width: 800px) {
+  .messages-panel { grid-template-columns: 1fr; }
+  .conversation-list { max-height: 240px; }
+  .thread__messages { max-height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-item { transition: none; }
+}

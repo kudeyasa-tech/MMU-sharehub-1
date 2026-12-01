@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MMU ShareHub">
-  <rect width="64" height="64" rx="2" fill="#183a5a" />
-  <path d="M17 20.5h9.8c2.9 0 5.2 2.3 5.2 5.2V46c0-2.9-2.3-5.2-5.2-5.2H17V20.5Z" fill="#fff" opacity=".96" />
-  <path d="M47 20.5h-9.8c-2.9 0-5.2 2.3-5.2 5.2V46c0-2.9 2.3-5.2 5.2-5.2H47V20.5Z" fill="#fff" opacity=".72" />
-  <path d="M23 27h5.2M23 32h5.2M35.8 27H41M35.8 32H41" stroke="#183a5a" stroke-width="2.2" stroke-linecap="round" />
-  <path d="M32 46V38" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MMU ShareHub logo">
+  <title>MMU ShareHub</title>
+
+  <circle cx="256" cy="256" r="244" fill="none" stroke="#e7ebe7" stroke-width="8"/>
+  <circle cx="256" cy="256" r="220" fill="#ffffff" stroke="#2e8b3d" stroke-width="22"/>
+
+  <path d="M256 216c-3-28-6-58-2-94" fill="none" stroke="#439b3e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M250 162c-30-44-66-58-98-56-2 40 28 76 96 78z" fill="#4e9f3f"/>
+  <path d="M262 162c30-44 66-58 98-56 2 40-28 76-96 78z" fill="#4e9f3f"/>
+
+  <path d="M180 205 256 176 332 205 256 234Z" fill="#ffd15c"/>
+  <path d="M180 205 256 234 256 306 180 277Z" fill="#f2a326"/>
+  <path d="M256 234 332 205 332 277 256 306Z" fill="#e5851e"/>
+
+  <g fill="#2f943f">
+    <path d="M64 236c22-18 58-20 94-2 26 13 49 31 80 39 18 4 30 14 26 26-4 12-19 15-34 8-22-10-40-17-65-15-28 3-48 17-74 27-18 6-33 5-36-6-3-12 5-22 9-40-6-14-6-27 0-37z"/>
+  </g>
+  <g fill="#f08a2b" transform="translate(512 0) scale(-1 1)">
+    <path d="M64 236c22-18 58-20 94-2 26 13 49 31 80 39 18 4 30 14 26 26-4 12-19 15-34 8-22-10-40-17-65-15-28 3-48 17-74 27-18 6-33 5-36-6-3-12 5-22 9-40-6-14-6-27 0-37z"/>
+  </g>
+
+  <path d="M108 436c40-12 76-36 108-70-2 40-28 76-104 84z" fill="#2f943f"/>
+  <path d="M404 436c-40-12-76-36-108-70 2 40 28 76 104 84z" fill="#2f943f"/>
+  <circle cx="256" cy="372" r="28" fill="#2f943f"/>
+  <path d="M214 446c0-26 19-44 42-44s42 18 42 44z" fill="#2f943f"/>
+  <circle cx="180" cy="388" r="19" fill="#f08a2b"/>
+  <path d="M152 446c0-19 12-32 28-32s28 13 28 32z" fill="#f08a2b"/>
+  <circle cx="332" cy="388" r="19" fill="#f08a2b"/>
+  <path d="M304 446c0-19 12-32 28-32s28 13 28 32z" fill="#f08a2b"/>
 </svg>

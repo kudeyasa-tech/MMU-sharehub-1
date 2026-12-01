@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Private conversations between MMU ShareHub students about shared items.">
+  <meta name="theme-color" content="#183a5a">
+  <title>Messages — MMU ShareHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/messages.css">
+</head>
+<body data-page="messages">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="MMU ShareHub home">
+        <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
+        <span class="brand-name">MMU <span>ShareHub</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-page="home">Home</a>
+          <a class="nav-link" href="browse.html" data-page="browse">Browse the shelf</a>
+          <a class="nav-link" href="reference-books.html" data-page="reference-books">Reference Books</a>
+          <a class="nav-link" href="stationery.html" data-page="stationery">Stationery</a>
+          <a class="nav-link" href="electronic-accessories.html" data-page="electronic-accessories">Electronic Accessories</a>
+          <a class="nav-link" href="clothing.html" data-page="clothing">Clothing</a>
+          <a class="nav-link" href="other.html" data-page="other">Other</a>
+        </div>
+        <div class="nav-auth auth-guest">
+          <a class="btn btn-ghost btn-sm" href="login.html">Log in</a>
+          <a class="btn btn-primary btn-sm" href="register.html">Join free</a>
+        </div>
+        <div class="nav-auth auth-user" hidden>
+          <a class="nav-link" href="messages.html" data-page="messages">Messages</a>
+          <a class="nav-link" href="upload.html" data-page="upload">Upload</a>
+          <a class="nav-link nav-account" href="profile.html" data-page="profile">
+            <span class="avatar nav-account__avatar" data-user-avatar aria-hidden="true">?</span>
+            <span class="nav-account__name" data-user-name>My shelf</span>
+          </a>
+          <button class="btn btn-ghost btn-sm" type="button" data-logout>Log out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="messages-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Messages</span>
+        </nav>
+
+        <div class="page-hero__row">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Student to student</span>
+            <h1 id="messages-title">Messages.</h1>
+            <p>Ask about size, condition, pickup or a swap. Only you and the other student can read a conversation.</p>
+          </div>
+          <div class="page-hero__aside">Private · Signed-in students</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="gate-card gate-card--narrow" id="messages-gate" aria-labelledby="messages-gate-title">
+        <span class="gate-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
+        </span>
+        <span class="kicker"><span class="kicker__mark" aria-hidden="true"></span> Account required</span>
+        <h2 id="messages-gate-title">Log in to message a student.</h2>
+        <p>Messages are private to the two students in a conversation, so you need an account to take part.</p>
+        <div class="gate-card__actions">
+          <a class="btn btn-primary btn-lg" href="login.html">Log in</a>
+          <a class="btn btn-ghost btn-lg" href="register.html">Create free account</a>
+        </div>
+      </section>
+
+      <div class="messages-panel" id="messages-panel" hidden>
+        <aside class="conversations" aria-labelledby="conversations-heading">
+          <div class="conversations__head">
+            <h2 id="conversations-heading">Conversations</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="new-conversation-btn">New</button>
+          </div>
+          <div class="conversation-list" id="conversation-list"></div>
+        </aside>
+
+        <section class="thread" aria-label="Conversation">
+          <div class="messages-empty" id="thread-empty">
+            <h2>No conversation selected.</h2>
+            <p>Pick a thread on the left, or start a new one with another student.</p>
+          </div>
+
+          <div id="thread" hidden>
+            <header class="thread__head">
+              <h2 id="thread-title"></h2>
+              <p id="thread-subtitle"></p>
+            </header>
+            <div class="thread__messages" id="thread-messages" aria-live="polite"></div>
+            <form class="composer" id="message-form">
+              <label class="sr-only" for="message-input">Write a message</label>
+              <textarea id="message-input" name="body" maxlength="2000" rows="3" placeholder="Ask about the item…" required></textarea>
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section class="new-conversation" id="new-conversation" aria-labelledby="new-conversation-title" hidden>
+        <div class="new-conversation__head">
+          <h2 id="new-conversation-title">Start a conversation</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="cancel-new">Cancel</button>
+        </div>
+        <form id="new-conversation-form">
+          <div class="messages-field">
+            <label for="recipient-select">Student</label>
+            <select id="recipient-select" required><option value="">Choose a student</option></select>
+          </div>
+          <div class="messages-field">
+            <label for="item-key">Item reference <span>(optional)</span></label>
+            <input id="item-key" name="itemKey" type="text" maxlength="120" placeholder="e.g. stationery:l3">
+          </div>
+          <div class="messages-field">
+            <label for="item-title">Item name <span>(optional)</span></label>
+            <input id="item-title" name="itemTitle" type="text" maxlength="160" placeholder="e.g. Gel pens, 8 colors">
+          </div>
+          <button class="btn btn-primary" type="submit">Start chat</button>
+        </form>
+      </section>
+
+      <p class="messages-status" id="messages-status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="MMU ShareHub home">
+            <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
+            <span class="brand-name">MMU <span>ShareHub</span></span>
+          </a>
+          <p>A student-run sharing hub where MMU students pass on notes, books, stationery, clothes and the bits and pieces that deserve a second semester.</p>
+          <span class="footer-note">Student-made · Not an MMU service</span>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong> MMU ShareHub is a student-run platform. Users are solely responsible for the content they upload. Please ensure you have the right to share any notes, books, items or materials, and do not upload copyrighted exam papers, confidential university materials, or plagiarized content. We reserve the right to remove any content that violates these guidelines.
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> MMU ShareHub. Built for students.</p>
+        <p>Student project — not an official MMU service.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/messages.js"></script>
+</body>
+</html>

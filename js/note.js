@@ -78,6 +78,9 @@ function renderNote(note) {
   const fileUrl = safeFileUrl(note.file_url);
   const previewUrl = fileUrl ? escapeHtml(fileUrl) : "";
   const downloadUrl = fileUrl ? escapeHtml(withDownloadParam(fileUrl, note.title)) : "";
+  const messageUrl = note.uploader_id
+    ? `messages.html?to=${encodeURIComponent(note.uploader_id)}&item=${encodeURIComponent("note:" + note.id)}&title=${encodeURIComponent(note.title)}`
+    : "";
 
   if (titleEl) titleEl.textContent = note.title;
   if (subtitleEl) {
@@ -136,6 +139,7 @@ function renderNote(note) {
               Download
              </button>`
       }
+      ${messageUrl ? `<a class="btn btn-ghost" href="${messageUrl}">Message uploader</a>` : ""}
       <button class="btn btn-danger" id="report-button" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1h11l-2 4 2 4H5"/></svg>
         Report note
