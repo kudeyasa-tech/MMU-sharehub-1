@@ -172,12 +172,12 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .9em; }
 
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  min-height: 68px;
+  min-height: 78px;
 }
 
 .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
-.brand-mark { width: 34px; height: 34px; flex: 0 0 auto; }
-.brand-mark svg, .brand-mark img { width: 34px; height: 34px; }
+.brand-mark { width: 48px; height: 48px; flex: 0 0 auto; }
+.brand-mark svg, .brand-mark img { width: 48px; height: 48px; }
 .brand-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; }
 .brand-name span { color: var(--stamp); }
 
@@ -766,7 +766,7 @@ body.auth-pending .nav-auth { visibility: hidden; }
 
 @media (max-width: 480px) {
   .brand-name { font-size: .93rem; }
-  .brand-mark, .brand-mark svg, .brand-mark img { width: 32px; height: 32px; }
+  .brand-mark, .brand-mark svg, .brand-mark img { width: 40px; height: 40px; }
   .hero__proof { gap: 8px 14px; }
   .reserve-card__title { font-size: 1.5rem; }
   .section { padding: 44px 0; }

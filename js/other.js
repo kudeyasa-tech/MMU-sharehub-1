@@ -112,7 +112,8 @@ if (root) {
     const level = CONDITIONS.indexOf(listing.condition);
     const filled = level < 0 ? 0 : CONDITIONS.length - level;
     const dots = CONDITIONS.map((_, index) => `<i class="${index < filled ? 'on' : ''}"></i>`).join('');
-    const firstName = String(listing.student.name).split(' ')[0];
+    const messageUrl = 'messages.html?item=' + encodeURIComponent('other:' + listing.id) +
+      '&title=' + encodeURIComponent(listing.title);
 
     return `<article class="oth-card">` +
       `<div class="oth-img"><span class="oth-badge is-${esc(listing.availability)}">${esc(AVAILABILITY[listing.availability])}</span>${image}</div>` +
@@ -126,7 +127,7 @@ if (root) {
         `<div class="oth-foot">` +
           `<span class="oth-avatar" aria-hidden="true">${esc(initials(listing.student.name))}</span>` +
           `<div class="oth-who"><strong>${esc(listing.student.name)}</strong><span>${esc(listing.student.info)}${listing.posted ? ' · ' + esc(listing.posted) : ''}</span></div>` +
-          `<button class="btn btn-ghost btn-sm" type="button" data-contact="${esc(listing.id)}" data-demo-action="contact" data-demo-title="${esc(listing.title)}" aria-label="Contact ${esc(firstName)} about ${esc(listing.title)}">Contact</button>` +
+          `<a class="btn btn-ghost btn-sm" href="${esc(messageUrl)}" aria-label="Message about ${esc(listing.title)}">Message</a>` +
         `</div>` +
       `</div>` +
     `</article>`;
@@ -181,13 +182,6 @@ if (root) {
   search.addEventListener('input', () => {
     renderTabs();
     renderGrid();
-  });
-
-  grid.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-contact]');
-    if (!button) return;
-    const listing = LISTINGS.find((item) => item.id === button.dataset.contact);
-    root.dispatchEvent(new CustomEvent('other:contact', { bubbles: true, detail: { listing } }));
   });
 
   const count = document.querySelector('[data-other-count]');

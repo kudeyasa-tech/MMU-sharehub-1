@@ -106,7 +106,8 @@ function renderCard(listing, category) {
   const level = CONDITIONS.indexOf(listing.condition);
   const filled = level < 0 ? 0 : CONDITIONS.length - level;
   const dots = CONDITIONS.map((_, index) => `<i class="${index < filled ? 'on' : ''}"></i>`).join('');
-  const firstName = String(listing.student.name).split(' ')[0];
+  const messageUrl = 'messages.html?item=' + encodeURIComponent('stationery:' + listing.id) +
+    '&title=' + encodeURIComponent(listing.title);
 
   return `<article class="stn-card">` +
     `<div class="stn-img"><span class="stn-avail is-${esc(listing.availability)}">${esc(AVAILABILITY[listing.availability])}</span>${image}</div>` +
@@ -120,7 +121,7 @@ function renderCard(listing, category) {
       `<div class="stn-foot">` +
         `<span class="stn-avatar" aria-hidden="true">${esc(initials(listing.student.name))}</span>` +
         `<div class="stn-who"><strong>${esc(listing.student.name)}</strong><span>${esc(listing.student.info)}${listing.posted ? ' · ' + esc(listing.posted) : ''}</span></div>` +
-        `<button class="btn btn-ghost btn-sm" type="button" data-contact="${esc(listing.id)}" aria-label="Contact ${esc(firstName)} about ${esc(listing.title)}">Contact</button>` +
+        `<a class="btn btn-ghost btn-sm" href="${esc(messageUrl)}" aria-label="Message about ${esc(listing.title)}">Message</a>` +
       `</div>` +
     `</div>` +
   `</article>`;
@@ -169,14 +170,6 @@ chips.addEventListener('click', (event) => {
 search.addEventListener('input', () => {
   renderTabs();
   renderGrid();
-});
-
-grid.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-contact]');
-  if (!button) return;
-  const listing = LISTINGS.find((item) => item.id === button.dataset.contact);
-  root.dispatchEvent(new CustomEvent('stationery:contact', { bubbles: true, detail: { listing } }));
-  if (listing.contact) window.open(listing.contact, '_blank', 'noopener');
 });
 
 root.querySelector('#stn-post').addEventListener('click', () => {

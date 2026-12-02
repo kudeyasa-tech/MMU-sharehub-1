@@ -142,7 +142,7 @@ select:hover{border-color:var(--stamp)}
 .footer{padding:0 0 24px}
 .footer-top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:2px solid var(--stamp);padding-top:20px}
 .footer .brand{font-size:1rem}
-.footer .brand-mark{width:30px;height:30px}
+.footer .brand-mark{width:40px;height:40px}
 .footer .brand-mark svg{width:17px;height:17px}
 .footer p{font-size:.76rem;color:var(--muted);max-width:470px;margin:10px 0 18px}
 .footer-link{font-size:.76rem;color:var(--stamp);border-bottom:1px solid var(--stamp)}

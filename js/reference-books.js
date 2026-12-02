@@ -98,7 +98,10 @@ function createCard(book) {
   link.rel = 'noopener noreferrer';
   link.setAttribute('aria-label', 'Read ' + book.title + ' online (opens in a new tab)');
   link.append(icon('external'));
-  bottom.append(free, link);
+  const discuss = make('a', 'read-link', 'Discuss');
+  discuss.href = 'messages.html?item=' + encodeURIComponent('book:' + book.id) + '&title=' + encodeURIComponent(book.title);
+  discuss.setAttribute('aria-label', 'Discuss ' + book.title + ' with a student');
+  bottom.append(free, link, discuss);
   content.append(make('p', 'category', book.subject), title,
     make('p', 'publisher', book.subtitle), make('p', 'description', book.description), bottom);
   card.append(stage, save, content);
