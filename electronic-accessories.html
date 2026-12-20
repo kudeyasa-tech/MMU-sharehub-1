@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse electronic accessories shared by the MMU ShareHub community.">
+  <meta name="description" content="Find spare chargers, cables, adapters and other electronic accessories shared by MMU students.">
   <meta name="theme-color" content="#183a5a">
   <title>Electronic Accessories — MMU ShareHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,74 +52,48 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero" aria-labelledby="electronics-title">
+  <main id="main" class="ea">
+    <section class="ea-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Electronic Accessories</span>
-        </nav>
-
-        <div class="page-hero__row">
-          <div>
-            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The community shelf</span>
-            <h1 id="electronics-title">Electronic accessories.</h1>
-            <p>Cables, chargers, adapters and small accessories that students pass on to each other. This shelf is ready for the team's listings.</p>
-          </div>
-          <div class="page-hero__aside">Community items</div>
+        <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Electronic Accessories</span></nav>
+        <div class="over">The community shelf</div>
+        <div class="row">
+          <h1 id="electronics-title">Electronic accessories.</h1>
+          <a class="btn btn-primary" href="upload.html">Share an item</a>
         </div>
+        <p>Find a spare charger, cable or adapter to pick up on campus.</p>
+
+        <form class="ea-filters" id="ea-filters" role="search">
+          <label>Search accessories<input id="ea-q" type="search" placeholder="Try USB-C, mouse or HDMI" autocomplete="off"></label>
+          <label>Category<select id="ea-category"><option value="">All categories</option></select></label>
+          <label>Condition<select id="ea-condition"><option value="">All conditions</option></select></label>
+          <label>Availability<select id="ea-status"><option value="">All items</option></select></label>
+          <button type="reset" class="reset">Clear filters</button>
+        </form>
       </div>
     </section>
 
     <div class="container">
-      <section class="notes-grid" aria-label="Electronic accessory placeholders">
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">ITEM</span>
-            <span class="note-card__size">Placeholder</span>
-          </div>
-          <div class="note-card__body">
-            <div class="note-card__tags"><span class="tag">Electronics</span><span class="tag tag--subtle">Campus</span></div>
-            <h2 class="note-card__title">Listing one</h2>
-            <p class="note-card__description">A placeholder for the first electronic accessory listing.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-            <a class="btn btn-ghost btn-sm" href="messages.html?item=electronic%3A1&amp;title=Listing%20one">Message about this item</a>
-          </div>
-        </article>
-
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">ITEM</span>
-            <span class="note-card__size">Placeholder</span>
-          </div>
-          <div class="note-card__body">
-            <div class="note-card__tags"><span class="tag">Electronics</span><span class="tag tag--subtle">Campus</span></div>
-            <h2 class="note-card__title">Listing two</h2>
-            <p class="note-card__description">A placeholder for the second electronic accessory listing.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-            <a class="btn btn-ghost btn-sm" href="messages.html?item=electronic%3A2&amp;title=Listing%20two">Message about this item</a>
-          </div>
-        </article>
-
-        <article class="note-card">
-          <div class="note-card__top">
-            <span class="file-badge file-badge--file">ITEM</span>
-            <span class="note-card__size">Placeholder</span>
-          </div>
-          <div class="note-card__body">
-            <div class="note-card__tags"><span class="tag">Electronics</span><span class="tag tag--subtle">Campus</span></div>
-            <h2 class="note-card__title">Listing three</h2>
-            <p class="note-card__description">A placeholder for the third electronic accessory listing.</p>
-            <p class="note-card__faculty">Shared by the MMU community</p>
-            <a class="btn btn-ghost btn-sm" href="messages.html?item=electronic%3A3&amp;title=Listing%20three">Message about this item</a>
-          </div>
-        </article>
-      </section>
-
-      <div class="empty-state">
-        <p>Have an accessory to pass on? This shelf is ready for real listings.</p>
-        <a class="btn btn-primary" href="upload.html">Share an item</a>
+      <div class="row summary">
+        <span id="ea-count" role="status"></span>
+        <label>Sort by <select id="ea-sort"><option value="recent">Newest first</option><option value="name">Name A–Z</option><option value="free">Free first</option></select></label>
       </div>
+
+      <section class="shelf" id="ea-grid" aria-label="Electronic accessory listings"></section>
+
+      <div id="ea-empty" class="empty" hidden>
+        <h2>No accessories found</h2>
+        <p>Try another keyword or clear your filters.</p>
+        <button class="reset" id="ea-reset" type="button">Show all items</button>
+      </div>
+
+      <noscript>Enable JavaScript to search and view the sample items.</noscript>
     </div>
+
+    <dialog id="ea-dialog" aria-labelledby="ea-title">
+      <button type="button" class="close" aria-label="Close details">×</button>
+      <div id="ea-detail"></div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

@@ -1,1 +1,238 @@
-/* MMU ShareHub — Electronic Accessories page styles. Placeholder: no page-specific rules yet. */
+/* MMU ShareHub — Electronic Accessories page styles.
+   Shared chrome, tokens and buttons come from styles.css. */
+
+#main.ea {
+  padding-bottom: 56px;
+}
+
+#main.ea .ea-hero {
+  padding: 32px 0 26px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule);
+}
+
+#main.ea .crumb {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: .72rem;
+}
+#main.ea .crumb a { border-bottom: 1px solid var(--rule-dark); }
+#main.ea .crumb a:hover { color: var(--pen); border-color: var(--pen); }
+
+#main.ea .over {
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#main.ea .over::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  background: var(--pen);
+}
+
+#main.ea h1 {
+  margin: 6px 0 10px;
+  font: 600 clamp(2rem, 3.8vw, 2.8rem)/1.1 var(--font-display);
+  letter-spacing: -.025em;
+}
+#main.ea h2 {
+  margin: 6px 0 10px;
+  font: 600 1.2rem/1.2 var(--font-display);
+  letter-spacing: -.02em;
+}
+#main.ea p { color: var(--ink-soft); }
+
+#main.ea .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+#main.ea .ea-filters {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  margin: 22px 0 0;
+}
+#main.ea label {
+  min-width: 0;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+}
+#main.ea input,
+#main.ea select {
+  display: block;
+  width: 100%;
+  height: 43px;
+  margin-top: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 .86rem var(--font-text);
+}
+#main.ea input:focus-visible,
+#main.ea select:focus-visible,
+#main.ea .reset:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+#main.ea .reset {
+  height: 43px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--pen);
+  cursor: pointer;
+  font-size: .74rem;
+  text-decoration: underline;
+}
+
+#main.ea .summary {
+  margin: 20px 0 12px;
+  color: var(--muted);
+  font-size: .78rem;
+}
+#main.ea .summary select {
+  display: inline;
+  width: auto;
+  height: 36px;
+  margin: 0 0 0 5px;
+}
+
+#main.ea .shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 40px;
+}
+#main.ea article,
+#main.ea dialog,
+#main.ea .empty {
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+}
+#main.ea article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#main.ea canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.15;
+  border-bottom: 1px solid var(--rule);
+}
+#main.ea .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+#main.ea .tag,
+#main.ea .state {
+  font-size: .68rem;
+  font-weight: 600;
+}
+#main.ea .tag {
+  padding: 2px 7px;
+  border: 1px solid var(--stamp);
+  color: var(--stamp);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#main.ea .state { color: var(--success); }
+#main.ea .state::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 100%;
+  background: currentColor;
+}
+#main.ea .held { color: #965126; }
+#main.ea .info p {
+  margin-bottom: 15px;
+  font-size: .84rem;
+}
+#main.ea .meta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .74rem;
+}
+#main.ea .info .btn { margin-top: 14px; }
+
+#main.ea .empty {
+  margin-bottom: 40px;
+  padding: 40px 15px;
+  text-align: center;
+}
+
+#main.ea dialog {
+  width: min(480px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  overflow: auto;
+}
+#main.ea dialog::backdrop { background: #1426369c; }
+#main.ea .close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--stamp);
+  cursor: pointer;
+  font: 26px/1 Arial, sans-serif;
+}
+#main.ea dl {
+  margin: 0 0 16px;
+  font-size: .84rem;
+}
+#main.ea dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+#main.ea dd {
+  margin: 0;
+  text-align: right;
+}
+#main.ea .note { font-size: .72rem !important; }
+
+@media (max-width: 950px) {
+  #main.ea .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main.ea .ea-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #main.ea .ea-filters label:first-child { grid-column: 1 / -1; }
+  #main.ea .reset { height: auto; justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  #main.ea .shelf { grid-template-columns: 1fr; }
+  #main.ea .ea-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #main.ea .reset { height: 43px; align-self: end; justify-self: center; }
+  #main.ea .ea-hero { padding: 21px 0; }
+  #main.ea input, #main.ea select { font-size: 16px; }
+  #main.ea .summary select { font-size: .84rem; }
+  #main.ea .info { padding: 16px; }
+  #main.ea .crumb { margin-bottom: 18px; }
+}
