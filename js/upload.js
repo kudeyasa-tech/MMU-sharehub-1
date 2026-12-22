@@ -228,6 +228,78 @@ const CATEGORIES_BY_SHELF = {
   "reference-books": ["Computing", "Mathematics", "Engineering", "Business", "Other subjects"],
 };
 
+const titleField = document.getElementById("note-title");
+const descriptionField = document.getElementById("note-description");
+const DEFAULT_PLACEHOLDERS = {
+  title: titleField?.placeholder || "",
+  description: descriptionField?.placeholder || "",
+};
+
+/*
+ * Example title / description placeholders for each shelf and category, so the
+ * hints match whatever the student is sharing (a pencil for stationery, a mini
+ * fan for electronics, and so on). Keys match the option values used above.
+ */
+const ITEM_PLACEHOLDERS = {
+  clothing: {
+    Tops: { title: "MMU Club T-Shirt, Size M", description: "Official club tee, worn twice. No stains or tears, print still crisp." },
+    Bottoms: { title: "Black Formal Trousers, Size 32", description: "Black formal trousers for presentations. Slight wear at the hem, otherwise good." },
+    "Outerwear / Hoodies": { title: "Navy Zip-Up Hoodie, Size L", description: "Warm zip-up hoodie, perfect for cold lecture halls. Drawstring intact." },
+    "Formal / Presentation": { title: "White Presentation Shirt, Size M", description: "White long-sleeve shirt, ironed and ready for your next presentation." },
+    "Sports / Activewear": { title: "Running Shorts with Pockets", description: "Light running shorts with zip pockets. Washed and in good condition." },
+    Footwear: { title: "White Court Sneakers, Size 42", description: "White sneakers, cleaned recently. Soles still have plenty of grip." },
+    Accessories: { title: "Canvas Tote Bag", description: "Plain canvas tote, fits a laptop and a couple of textbooks." },
+  },
+  stationery: {
+    writing: { title: "Pencil Set with Sharpener", description: "A handful of HB pencils, barely sharpened, plus a small sharpener." },
+    paper: { title: "A4 Grid Notebook, 80 pages", description: "Half-used grid notebook, about 30 pages left. No torn pages." },
+    desk: { title: "Metal Desk Organiser, 3 Compartments", description: "Sturdy organiser for pens, clips and sticky notes. Fits a small dorm desk." },
+    correction: { title: "Correction Tape, 5mm × 6m", description: "Two correction tape refills, still sealed in their packaging." },
+    storage: { title: "Clear Pencil Case with Zip", description: "Transparent pencil case, handy for exams that require clear cases." },
+  },
+  "electronic-accessories": {
+    Chargers: { title: "65W USB-C Laptop Charger", description: "65W GaN charger with USB-C output. Works for most laptops and phones." },
+    Cables: { title: "USB-C to USB-C Cable, 1m", description: "Braided 1m USB-C cable. Fast charging works and data transfer is fine." },
+    Adapters: { title: "USB-C to HDMI Adapter", description: "USB-C to HDMI adapter for presentations, projectors and external monitors." },
+    Mice: { title: "Logitech Wireless Mouse", description: "Wireless mouse with USB receiver. Scroll wheel works, battery included." },
+    Keyboards: { title: "Compact Mechanical Keyboard", description: "Tenkeyless mechanical keyboard with brown switches. Minor shine on keycaps." },
+    "Other accessories": { title: "Mini Electric Fan, USB Powered", description: "Small USB desk fan with three speeds. Quiet and still works perfectly." },
+  },
+  other: {
+    everyday: { title: "Reusable Water Bottle, 750ml", description: "Leak-proof water bottle, washed and ready for a new owner." },
+    bags: { title: "Laptop Backpack, 15-inch", description: "Padded laptop compartment, all zips working. Light wear on the straps." },
+    home: { title: "Bedside Lamp with Warm Bulb", description: "Compact bedside lamp with a warm bulb included. Great for dorm rooms." },
+    sports: { title: "Badminton Racket", description: "Lightweight badminton racket, restrung last semester. Grip replaced." },
+    campus: { title: "MMU Lanyard and Card Holder", description: "Lanyard with card holder, ideal for your student ID." },
+  },
+  "reference-books": {
+    Computing: { title: "Introduction to Algorithms, 4th Edition", description: "Covers data structures and algorithm analysis. Notes in pencil inside." },
+    Mathematics: { title: "Calculus: Early Transcendentals", description: "Standard calculus textbook with worked examples and exercise sets." },
+    Engineering: { title: "Engineering Mechanics: Dynamics", description: "Used for dynamics. Cover is worn but all pages are intact." },
+    Business: { title: "Principles of Marketing", description: "Core marketing text with case studies. Highlighted in a few chapters." },
+    "Other subjects": { title: "Academic Writing Handbook", description: "Practical guide to essays, citations and presentations." },
+  },
+};
+
+const SHELF_PLACEHOLDER_FALLBACK = {
+  clothing: { title: "Hoodie, T-Shirt or Sneakers", description: "Say what it is, the size and how worn it is." },
+  stationery: { title: "Pencil, Notebook or Desk Organiser", description: "Say what it is and how much is left or still works." },
+  "electronic-accessories": { title: "Mini Electric Fan, Charger or Mouse", description: "Say what it is and whether it still works." },
+  other: { title: "Water Bottle, Backpack or Lamp", description: "Say what it is and its condition." },
+  "reference-books": { title: "Textbook Title, Edition", description: "Say the subject, edition and condition of the book." },
+};
+
+function updateItemPlaceholders() {
+  const shelf = shelfSelect?.value || "";
+  const isItem = Boolean(shelf && CATEGORIES_BY_SHELF[shelf]);
+  const example = isItem
+    ? ITEM_PLACEHOLDERS[shelf]?.[itemCategory?.value || ""] || SHELF_PLACEHOLDER_FALLBACK[shelf] || {}
+    : {};
+
+  if (titleField) titleField.placeholder = example.title || DEFAULT_PLACEHOLDERS.title;
+  if (descriptionField) descriptionField.placeholder = example.description || DEFAULT_PLACEHOLDERS.description;
+}
+
 function fillItemCategories(shelf) {
   if (!itemCategory) return;
   const options = (CATEGORIES_BY_SHELF[shelf] || []).map((entry) =>
@@ -250,7 +322,10 @@ function applyShelfMode() {
     });
   }
   if (isItem) fillItemCategories(shelf);
+  updateItemPlaceholders();
 }
+
+itemCategory?.addEventListener("change", updateItemPlaceholders);
 
 if (shelfSelect) {
   const preset = new URLSearchParams(window.location.search).get("shelf") || "";
