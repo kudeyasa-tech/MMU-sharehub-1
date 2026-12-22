@@ -101,6 +101,7 @@ select:hover{border-color:var(--stamp)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--rule);background:var(--sheet);transition:border-color 160ms,box-shadow 160ms}
 .card:hover{border-color:var(--stamp);box-shadow:4px 4px 0 var(--paper-deep)}
+.posted-book-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-stage{position:relative;aspect-ratio:3/4;max-height:320px;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--paper);border-bottom:1px solid var(--rule);isolation:isolate;overflow:hidden}
 
 .cover-stage:before,.cover-stage:after{content:'';position:absolute;border:1px solid var(--rule);border-radius:50%;z-index:-1}

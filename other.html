@@ -96,7 +96,7 @@
             <h1 id="other-title">Other things worth sharing.</h1>
             <p>Not a book, not stationery, not electronics or clothing — this is the shelf for everything else students pass on to each other.</p>
           </div>
-          <div class="page-hero__aside" data-other-count>Community shelf</div>
+          <div class="page-hero__aside shelf-count-badge" data-other-count role="status" aria-live="polite">Showing 0 of 0 items</div>
         </div>
       </div>
     </section>
@@ -122,11 +122,34 @@
             <input type="search" id="oth-q" placeholder="Search this shelf" autocomplete="off">
           </label>
           <div class="oth-chips" id="oth-chips" role="group" aria-label="Availability"></div>
+          <select id="oth-condition" aria-label="Condition">
+            <option value="">All conditions</option>
+            <option>Like new</option>
+            <option>Good</option>
+            <option>Gently used</option>
+            <option>Fair</option>
+            <option>Well used</option>
+          </select>
+          <select id="oth-campus" aria-label="Campus">
+            <option value="">All campuses</option>
+            <option>Cyberjaya</option>
+            <option>Melaka</option>
+          </select>
+          <select id="oth-sort" aria-label="Sort listings">
+            <option value="newest">Sort: Newest</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+          <button class="oth-clear" type="button" id="oth-clear">Clear filters</button>
         </div>
 
         <p class="oth-desc" id="oth-desc" aria-live="polite"></p>
         <div class="oth-grid" id="oth-grid" role="tabpanel" aria-labelledby="other-listings-title"></div>
       </section>
+
+      <dialog class="shelf-dialog" id="oth-dialog" aria-labelledby="oth-detail-title">
+        <button type="button" class="shelf-dialog__close" data-close aria-label="Close details">×</button>
+        <div id="oth-detail"></div>
+      </dialog>
 
       <section class="oth-guidance" aria-labelledby="oth-guidance-title">
         <div class="oth-guidance__intro">

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search notes, textbooks, stationery, electronics, clothing and more shared by MMU students.">
+  <meta name="theme-color" content="#183a5a">
+  <title>Search — MMU ShareHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body data-page="search">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="MMU ShareHub home">
+        <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
+        <span class="brand-name">MMU <span>ShareHub</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-mobile" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html" data-page="home">Home</a>
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button class="nav-link nav-dropdown__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="browse-menu" data-dropdown-trigger>Browse <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu" id="browse-menu" role="menu" hidden>
+              <a class="nav-menu__item" role="menuitem" href="browse.html" data-page="browse">Study Notes</a>
+              <a class="nav-menu__item" role="menuitem" href="reference-books.html" data-page="reference-books">Reference Books</a>
+              <a class="nav-menu__item" role="menuitem" href="stationery.html" data-page="stationery">Stationery</a>
+              <a class="nav-menu__item" role="menuitem" href="electronic-accessories.html" data-page="electronic-accessories">Electronics</a>
+              <a class="nav-menu__item" role="menuitem" href="clothing.html" data-page="clothing">Clothing</a>
+              <a class="nav-menu__item" role="menuitem" href="other.html" data-page="other">Other</a>
+            </div>
+          </div>
+          <a class="nav-link auth-user" href="messages.html" data-page="messages" hidden>Messages</a>
+        </div>
+        <div class="nav-auth auth-guest">
+          <a class="btn btn-ghost btn-sm" href="login.html">Log in</a>
+          <a class="btn btn-primary btn-sm" href="register.html">Join free</a>
+        </div>
+        <div class="nav-auth auth-user" hidden>
+          <a class="btn btn-primary btn-sm nav-upload" href="upload.html" data-page="upload">Upload</a>
+          <div class="nav-dropdown nav-profile" data-nav-dropdown>
+            <button class="nav-account" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu" data-dropdown-trigger aria-label="Account menu">
+              <span class="avatar nav-account__avatar" data-user-avatar aria-hidden="true">?</span>
+              <span class="nav-account__name" data-user-name>My shelf</span>
+              <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-menu nav-menu--right" id="profile-menu" role="menu" hidden>
+              <a class="nav-menu__item" role="menuitem" href="profile.html" data-page="profile">My Shelf</a>
+              <span class="nav-menu__divider" role="separator"></span>
+              <button class="nav-menu__item" type="button" role="menuitem" data-logout>Log out</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile" data-mobile-nav aria-label="Mobile navigation">
+      <a class="nav-mobile__item" href="index.html" data-page="home">Home</a>
+      <a class="nav-mobile__item" href="browse.html" data-page="browse">Study Notes</a>
+      <a class="nav-mobile__item" href="reference-books.html" data-page="reference-books">Reference Books</a>
+      <a class="nav-mobile__item" href="stationery.html" data-page="stationery">Stationery</a>
+      <a class="nav-mobile__item" href="electronic-accessories.html" data-page="electronic-accessories">Electronics</a>
+      <a class="nav-mobile__item" href="clothing.html" data-page="clothing">Clothing</a>
+      <a class="nav-mobile__item" href="other.html" data-page="other">Other</a>
+      <div class="nav-mobile__group auth-user" hidden>
+        <a class="nav-mobile__item" href="messages.html" data-page="messages">Messages</a>
+        <a class="nav-mobile__item" href="upload.html" data-page="upload">Upload</a>
+        <a class="nav-mobile__item" href="profile.html" data-page="profile">My Shelf</a>
+        <button class="nav-mobile__item nav-mobile__logout" type="button" data-logout>Log out</button>
+      </div>
+      <div class="nav-mobile__group auth-guest">
+        <a class="nav-mobile__item" href="login.html">Log in</a>
+        <a class="nav-mobile__item" href="register.html">Join free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="search-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Search</span>
+        </nav>
+        <div class="page-hero__row">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Search everything</span>
+            <h1 id="search-title">Search.</h1>
+            <p>One search across study notes and every community shelf — matched on title, category, campus, description and subject.</p>
+          </div>
+          <div class="page-hero__aside" id="search-count" role="status" aria-live="polite">Showing 0 of 0 items</div>
+        </div>
+        <form class="search-bar" id="search-form" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="search-q">Search notes, textbooks, chargers, hoodies</label>
+          <input id="search-q" name="q" type="search" placeholder="Search notes, textbooks, chargers, hoodies..." autocomplete="off">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container search-results" id="search-results" aria-live="polite">
+      <p class="search-status">Loading items shared by students…</p>
+    </div>
+
+    <div class="container" id="search-empty-wrap" hidden>
+      <div class="empty-state">
+        <h3 id="search-empty-title">Nothing matched that yet</h3>
+        <p id="search-empty-text">Try different keywords, or be the first student to post it.</p>
+        <a class="btn btn-primary" href="upload.html">Post an item</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="MMU ShareHub home">
+            <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="34" height="34"></span>
+            <span class="brand-name">MMU <span>ShareHub</span></span>
+          </a>
+          <p>A student-run hub built to keep good study material and everyday essentials moving forward instead of disappearing after the semester ends.</p>
+          <span class="footer-note">Student-made · Not an MMU service</span>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong> MMU ShareHub is a student-run platform. Users are solely responsible for the content they upload. Please ensure you have the right to share any notes, books, items or materials, and do not upload copyrighted exam papers, confidential university materials, or plagiarized content. We reserve the right to remove any content that violates these guidelines.
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> MMU ShareHub. Built for students.</p>
+        <p>Student project — not an official MMU service.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

@@ -64,6 +64,7 @@ import { fetchShelfItems } from "./items.js";
 
   function card(item, expanded = false) {
     const outer = make(expanded ? 'div' : 'article', '');
+    if (!expanded && ['Claimed', 'Swapped'].includes(item.status)) outer.classList.add('is-claimed');
     const body = make('div', 'info');
     const row = make('div', 'row');
     row.append(make('span', 'tag', item.offer), make('span', 'state' + (item.status === 'Reserved' ? ' held' : ''), item.status));
@@ -164,7 +165,7 @@ import { fetchShelfItems } from "./items.js";
     const filters = Object.fromEntries(fields.map((key) => [key, $(key).value]));
     const results = matching($('q').value, filters, $('sort').value);
     $('grid').replaceChildren(...results.map((item) => card(item)));
-    $('count').textContent = results.length + ' of ' + items.length + ' items';
+    $('count').textContent = 'Showing ' + results.length + ' of ' + items.length + ' items';
     if (!results.length) {
       setEmptyState('No accessories found', 'Try another keyword or clear your filters.', 'Show all items', 'clear');
     } else {

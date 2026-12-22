@@ -23,6 +23,7 @@ const emptyTitle = document.getElementById("empty-title");
 const emptyDescription = document.getElementById("empty-description");
 const clearFiltersButton = document.getElementById("clear-filters");
 const emptyClearButton = document.getElementById("empty-clear");
+const browseBadge = document.getElementById("browse-count-badge");
 
 let allNotes = [];
 let searchTimer;
@@ -114,13 +115,20 @@ function renderNotes(notes, filters) {
     emptyState.hidden = false;
 
     if (emptyTitle && emptyDescription) {
-      emptyTitle.textContent = filters.query
-        ? `No notes match “${filters.query}”`
-        : "No notes match these filters";
-      emptyDescription.textContent = "Try a different subject, faculty or year.";
+      if (!allNotes.length) {
+        emptyTitle.textContent = "No notes shared yet";
+        emptyDescription.textContent =
+          "No notes have been shared yet. Be the first student to post one.";
+      } else {
+        emptyTitle.textContent = filters.query
+          ? `No notes match “${filters.query}”`
+          : "No notes match these filters";
+        emptyDescription.textContent = "Try a different subject, faculty or year.";
+      }
     }
 
-    resultsCount.textContent = "0 notes found";
+    resultsCount.textContent = `Showing 0 of ${allNotes.length} items`;
+    if (browseBadge) browseBadge.textContent = `Showing 0 of ${allNotes.length} items`;
     return;
   }
 
@@ -128,10 +136,8 @@ function renderNotes(notes, filters) {
   emptyState.hidden = true;
   notesGrid.innerHTML = notes.map((note) => createNoteCard(note)).join("");
 
-  const label = notes.length === 1 ? "note" : "notes";
-  resultsCount.innerHTML = hasFilters
-    ? `Showing <strong>${notes.length}</strong> matching ${label}`
-    : `Showing all <strong>${notes.length}</strong> ${label}`;
+  resultsCount.innerHTML = `Showing <strong>${notes.length}</strong> of ${allNotes.length} items`;
+  if (browseBadge) browseBadge.textContent = `Showing ${notes.length} of ${allNotes.length} items`;
 }
 
 /** Apply all current filters, then update the URL. */
@@ -225,7 +231,8 @@ async function initBrowsePage() {
       emptyDescription.textContent =
         "No notes have been shared yet. Be the first student to post one.";
     }
-    if (resultsCount) resultsCount.textContent = "0 notes found";
+    if (resultsCount) resultsCount.textContent = "Showing 0 of 0 items";
+    if (browseBadge) browseBadge.textContent = "Showing 0 of 0 items";
     if (clearFiltersButton) clearFiltersButton.disabled = true;
   }
 }

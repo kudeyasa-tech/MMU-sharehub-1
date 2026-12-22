@@ -320,6 +320,23 @@
 
 .oth-cta { margin-bottom: 60px; }
 
+
+#oth .oth-tools select {
+  height: 38px; padding: 0 30px 0 10px;
+  border: 1px solid var(--rule-dark); border-radius: 0;
+  appearance: none; cursor: pointer;
+  background-color: var(--sheet); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23756f62' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 9px center; background-size: 13px;
+  color: var(--ink); font: 400 .82rem var(--font-text);
+}
+#oth .oth-tools select:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+#oth .oth-clear {
+  min-height: 38px; padding: 0 2px; border: 0; background: none;
+  color: var(--pen); font-size: .74rem; font-weight: 600; text-decoration: underline; white-space: nowrap;
+}
+#oth .oth-actions { display: flex; gap: 8px; margin-top: 12px; }
+#oth .oth-actions .btn { flex: 1; min-width: 0; padding-inline: 7px; }
+
 @media (max-width: 600px) {
   #other { padding: 26px 0 44px; }
   #other .oth-grid { grid-template-columns: 1fr; gap: 16px; }

@@ -71,6 +71,7 @@ const ICONS = {
       details: row.details || row.description || '',
       pickup: row.pickup || '',
       wanted: row.wanted || '',
+      status: row.status || 'Available',
       image: row.image_url || '',
       student: { name: row.uploader_name || 'Student', info: row.campus || '' },
       postedDays: postedDaysAgo(row.created_at),
@@ -122,8 +123,9 @@ const ICONS = {
   }
 
   function renderCard(item) {
-    return `<article class="clo-card">` +
-      `<div class="clo-img"><span class="clo-avail is-${esc(item.availability === 'both' ? 'swap' : item.availability)}">${esc(AVAILABILITY_LABEL[item.availability])}</span>${imageHtml(item)}</div>` +
+    const claimed = ['Claimed', 'Swapped'].includes(item.status);
+    return `<article class="clo-card${claimed ? ' is-claimed' : ''}">` +
+      `<div class="clo-img"><span class="clo-avail is-${esc(item.availability === 'both' ? 'swap' : item.availability)}">${esc(AVAILABILITY_LABEL[item.availability])}</span>${claimed ? '<span class="item-status-badge">' + esc(item.status) + '</span>' : ''}${imageHtml(item)}</div>` +
       `<div class="clo-body">` +
         tagsHtml(item) +
         `<h2 class="clo-name">${esc(item.title)}</h2>` +

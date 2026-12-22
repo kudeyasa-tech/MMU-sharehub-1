@@ -96,7 +96,10 @@
             <h1 id="stn-title" class="stn-title">Stationery</h1>
             <p class="stn-sub">Find pens, notebooks and desk supplies from other students. Take them for free or swap for something you have.</p>
           </div>
-          <a class="btn btn-primary btn-sm" href="upload.html?shelf=stationery">Post an item</a>
+          <div class="shelf-head-actions">
+            <span class="shelf-count-badge" id="stn-count-badge" role="status" aria-live="polite">Showing 0 of 0 items</span>
+            <a class="btn btn-primary btn-sm" href="upload.html?shelf=stationery">Post an item</a>
+          </div>
         </header>
 
         <div class="stn-tabs-wrap">
@@ -110,11 +113,34 @@
             <input type="search" id="stn-q" placeholder="Search this category" autocomplete="off">
           </label>
           <div class="stn-chips" id="stn-chips" role="group" aria-label="Availability"></div>
+          <select id="stn-condition" aria-label="Condition">
+            <option value="">All conditions</option>
+            <option>Like new</option>
+            <option>Good</option>
+            <option>Gently used</option>
+            <option>Fair</option>
+            <option>Well used</option>
+          </select>
+          <select id="stn-campus" aria-label="Campus">
+            <option value="">All campuses</option>
+            <option>Cyberjaya</option>
+            <option>Melaka</option>
+          </select>
+          <select id="stn-sort" aria-label="Sort listings">
+            <option value="newest">Sort: Newest</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+          <button class="stn-clear" type="button" id="stn-clear">Clear filters</button>
         </div>
 
         <p class="stn-desc" id="stn-desc" aria-live="polite"></p>
         <div class="stn-grid" id="stn-grid" role="tabpanel"></div>
       </section>
+
+      <dialog class="shelf-dialog" id="stn-dialog" aria-labelledby="stn-detail-title">
+        <button type="button" class="shelf-dialog__close" data-close aria-label="Close details">×</button>
+        <div id="stn-detail"></div>
+      </dialog>
     </div>
   </main>
 

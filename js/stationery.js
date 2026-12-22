@@ -36,6 +36,13 @@ if (root) {
   const grid = root.querySelector('#stn-grid');
   const desc = root.querySelector('#stn-desc');
   const search = root.querySelector('#stn-q');
+  const conditionSelect = root.querySelector('#stn-condition');
+  const campusSelect = root.querySelector('#stn-campus');
+  const sortSelect = root.querySelector('#stn-sort');
+  const badge = root.querySelector('#stn-count-badge');
+  const dialog = document.getElementById('stn-dialog');
+  const detailEl = document.getElementById('stn-detail');
+  let lastTrigger = null;
   let active = CATEGORIES[0].id;
   let avail = 'all';
   let listings = [];
@@ -65,6 +72,7 @@ if (root) {
       condition: row.condition || '',
       availability: availabilityKey(row.availability),
       wanted: row.wanted || '',
+      status: row.status || 'Available',
       image: row.image_url || '',
       student: { name: row.uploader_name || 'Student', info: row.campus || '' },
       posted: postedLabel(row.created_at)
@@ -74,6 +82,8 @@ if (root) {
   function matchesFilters(listing, ignoreCategory) {
     if (!ignoreCategory && listing.category !== active) return false;
     if (avail !== 'all' && listing.availability !== avail && listing.availability !== 'both') return false;
+    if (conditionSelect?.value && listing.condition !== conditionSelect.value) return false;
+    if (campusSelect?.value && listing.student.info !== campusSelect.value) return false;
     const query = search.value.trim().toLowerCase();
     if (!query) return true;
     const haystack = [listing.title, listing.description, listing.wanted, listing.student.name, listing.student.info]
@@ -107,8 +117,9 @@ if (root) {
     const messageUrl = 'messages.html?item=' + encodeURIComponent('stationery:' + listing.id) +
       '&title=' + encodeURIComponent(listing.title);
 
-    return `<article class="stn-card">` +
-      `<div class="stn-img"><span class="stn-avail is-${esc(listing.availability)}">${esc(AVAILABILITY[listing.availability])}</span>${image}</div>` +
+    const claimed = ['Claimed', 'Swapped'].includes(listing.status);
+    return `<article class="stn-card${claimed ? ' is-claimed' : ''}">` +
+      `<div class="stn-img"><span class="stn-avail is-${esc(listing.availability)}">${esc(AVAILABILITY[listing.availability])}</span>${claimed ? '<span class="item-status-badge">' + esc(listing.status) + '</span>' : ''}${image}</div>` +
       `<div class="stn-body">` +
         `<h2 class="stn-name">${esc(listing.title)}</h2>` +
         `<p class="stn-text">${esc(listing.description)}</p>` +
@@ -119,6 +130,9 @@ if (root) {
         `<div class="stn-foot">` +
           `<span class="stn-avatar" aria-hidden="true">${esc(initials(listing.student.name))}</span>` +
           `<div class="stn-who"><strong>${esc(listing.student.name)}</strong><span>${esc(listing.student.info)}${listing.posted ? ' · ' + esc(listing.posted) : ''}</span></div>` +
+        `</div>` +
+        `<div class="stn-actions">` +
+          `<button class="btn btn-ghost btn-sm" type="button" data-view-detail="${esc(listing.id)}" aria-label="View details for ${esc(listing.title)}">View details</button>` +
           `<a class="btn btn-ghost btn-sm" href="${esc(messageUrl)}" aria-label="Message about ${esc(listing.title)}">Message</a>` +
         `</div>` +
       `</div>` +
@@ -137,7 +151,9 @@ if (root) {
       loadState = 'ready';
     }
     const list = listings.filter((listing) => matchesFilters(listing, false));
+    if (sortSelect?.value === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
     desc.textContent = `${category.desc} ${list.length} ${list.length === 1 ? 'listing' : 'listings'}.`;
+    if (badge) badge.textContent = `Showing ${list.length} of ${listings.length} items`;
     if (!listings.length) {
       grid.innerHTML = '<p class="stn-empty"><strong>No items shared in this category yet.</strong>Be the first student to post one — <a href="upload.html?shelf=stationery">share an item</a>.</p>';
     } else if (!list.length) {
@@ -152,6 +168,60 @@ if (root) {
     renderChips();
     renderGrid();
   }
+
+
+  function renderDetail(listing, category) {
+    const rows = [
+      ['Category', category.name],
+      ['Condition', listing.condition],
+      ['Availability', AVAILABILITY[listing.availability]],
+      ['Campus', listing.student.info],
+      ['Posted by', listing.student.name],
+      ['Posted', listing.posted],
+      ['Wants', listing.wanted]
+    ].filter(([, value]) => value);
+    const claimed = ['Claimed', 'Swapped'].includes(listing.status);
+    const image = listing.image
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[category.icon]}</svg><img src="${esc(listing.image)}" alt="${esc(listing.title)}" loading="lazy" decoding="async" onerror="this.remove()">`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[category.icon]}</svg>`;
+    const messageUrl = 'messages.html?item=' + encodeURIComponent('stationery:' + listing.id) +
+      '&title=' + encodeURIComponent(listing.title);
+    return `<div class="shelf-dialog__img">${claimed ? '<span class="item-status-badge">' + esc(listing.status) + '</span>' : ''}${image}</div>` +
+      `<div class="shelf-dialog__body">` +
+        `<span class="stn-avail is-${esc(listing.availability)}" style="position:static;display:inline-block">${esc(AVAILABILITY[listing.availability])}</span>` +
+        `<h2 id="stn-detail-title">${esc(listing.title)}</h2>` +
+        `<p>${esc(listing.description)}</p>` +
+        `<dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
+        `<a class="btn btn-primary" href="${esc(messageUrl)}">Message about this item</a>` +
+      `</div>`;
+  }
+
+  grid.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-view-detail]');
+    if (!button || !dialog || !detailEl) return;
+    const listing = listings.find((entry) => String(entry.id) === button.dataset.viewDetail);
+    if (!listing) return;
+    lastTrigger = button;
+    detailEl.innerHTML = renderDetail(listing, categoryOf(listing.category));
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  });
+  dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => { if (lastTrigger) lastTrigger.focus(); });
+
+  for (const select of [conditionSelect, campusSelect, sortSelect]) {
+    select?.addEventListener('change', render);
+  }
+  root.querySelector('#stn-clear')?.addEventListener('click', () => {
+    search.value = '';
+    avail = 'all';
+    if (conditionSelect) conditionSelect.value = '';
+    if (campusSelect) campusSelect.value = '';
+    if (sortSelect) sortSelect.value = 'newest';
+    render();
+    search.focus();
+  });
 
   async function loadItems() {
     loadState = 'loading';

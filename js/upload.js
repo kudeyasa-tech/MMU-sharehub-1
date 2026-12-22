@@ -225,6 +225,7 @@ const CATEGORIES_BY_SHELF = {
     ["everyday", "Everyday Essentials"], ["bags", "Bags & Carry"], ["home", "Home & Dorm"],
     ["sports", "Sports & Outdoors"], ["campus", "Campus Extras"],
   ],
+  "reference-books": ["Computing", "Mathematics", "Engineering", "Business", "Other subjects"],
 };
 
 function fillItemCategories(shelf) {

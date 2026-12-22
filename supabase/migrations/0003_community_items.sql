@@ -9,7 +9,7 @@
 create table if not exists public.items (
   id uuid primary key default gen_random_uuid(),
   shelf text not null check (
-    shelf in ('clothing', 'stationery', 'electronic-accessories', 'other')
+    shelf in ('clothing', 'stationery', 'electronic-accessories', 'other', 'reference-books')
   ),
   category text not null check (char_length(category) between 1 and 60),
   title text not null check (char_length(title) between 3 and 120),
@@ -25,7 +25,7 @@ create table if not exists public.items (
   campus text check (campus is null or campus in ('Cyberjaya', 'Melaka')),
   pickup text check (pickup is null or char_length(pickup) <= 120),
   wanted text check (wanted is null or char_length(wanted) <= 200),
-  status text not null default 'Available' check (status in ('Available', 'Reserved')),
+  status text not null default 'Available' check (status in ('Available', 'Reserved', 'Claimed', 'Swapped')),
   image_url text check (
     image_url is null
     or image_url like 'https://bpygjjejaxzqwgclyrad.supabase.co/storage/v1/object/public/notes/%'

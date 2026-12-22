@@ -38,6 +38,8 @@ const avatarEl = document.getElementById("profile-avatar");
 const joinedEl = document.getElementById("profile-joined");
 const noteCountEl = document.getElementById("profile-note-count");
 const listEl = document.getElementById("my-notes-list");
+const itemsEl = document.getElementById("my-items-list");
+const emptyItemsHtml = itemsEl?.innerHTML || "";
 
 const editDialog = document.getElementById("edit-note-dialog");
 const editForm = document.getElementById("edit-note-form");
@@ -48,6 +50,15 @@ const confirmDeleteButton = document.getElementById("confirm-delete");
 const deleteNameEl = document.getElementById("delete-note-name");
 
 let myNotes = [];
+let myItems = [];
+
+const SHELF_LABELS = {
+  clothing: "Clothing",
+  stationery: "Stationery",
+  "electronic-accessories": "Electronics",
+  other: "Other",
+  "reference-books": "Reference Books",
+};
 let editingNoteId = null;
 let deletingNoteId = null;
 const emptyStateHtml = listEl?.innerHTML || "";
@@ -97,7 +108,7 @@ function fillSelect(select, values, placeholder) {
 function renderNotes() {
   if (!listEl) return;
 
-  if (noteCountEl) noteCountEl.textContent = String(myNotes.length);
+  if (noteCountEl) noteCountEl.textContent = String(myNotes.length + myItems.length);
 
   if (myNotes.length === 0) {
     listEl.innerHTML = emptyStateHtml;
@@ -198,6 +209,7 @@ editForm?.addEventListener("submit", async (event) => {
     const updated = await updateNote(editingNoteId, patch);
     myNotes = myNotes.map((note) => (note.id === updated.id ? updated : note));
     renderNotes();
+  await loadMyItems(user);
     editDialog?.close();
     showToast("Note details updated.");
   } catch (error) {
@@ -300,6 +312,138 @@ document.querySelectorAll("[data-dialog-close]").forEach((button) => {
 
 fillSelect(document.getElementById("edit-faculty"), FACULTIES, "Select a faculty");
 fillSelect(document.getElementById("edit-year"), YEARS, "Select a year");
+
+/* -------------------------------------------------------------------------- */
+/* Shelf items (clothing / stationery / electronics / other)                   */
+/* -------------------------------------------------------------------------- */
+
+function renderItems() {
+  if (!itemsEl) return;
+  if (noteCountEl) noteCountEl.textContent = String(myNotes.length + myItems.length);
+
+  if (!myItems.length) {
+    itemsEl.innerHTML = emptyItemsHtml;
+    return;
+  }
+
+  itemsEl.innerHTML = myItems
+    .map((item) => {
+      const title = escapeHtml(item.title);
+      const shelf = escapeHtml(SHELF_LABELS[item.shelf] || item.shelf || "");
+      const status = item.status || "Available";
+      const claimed = ["Claimed", "Swapped"].includes(status);
+      const photo = item.image_url
+        ? `<img class="profile-item-thumb" src="${escapeHtml(item.image_url)}" alt="${title}" loading="lazy" onerror="this.remove()">`
+        : "";
+      return `
+        <div class="profile-note-row" data-item-row="${escapeHtml(item.id)}">
+          ${photo}
+          <span class="profile-note-row__main">
+            <strong>${title}</strong>
+            <span>${shelf}${item.category ? " · " + escapeHtml(item.category) : ""} · ${escapeHtml(status)}</span>
+          </span>
+          <span class="profile-item-badges">
+            ${claimed ? `<span class="file-badge file-badge--pdf">${escapeHtml(status)}</span>` : ""}
+          </span>
+          <span class="profile-note-row__actions">
+            <button class="btn btn-ghost btn-sm" type="button" data-item-edit="${escapeHtml(item.id)}" aria-label="Edit ${title}">Edit</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-item-claimed="${escapeHtml(item.id)}" aria-label="${claimed ? "Mark available" : "Mark claimed"} ${title}">${claimed ? "Mark available" : "Mark claimed"}</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-item-delete="${escapeHtml(item.id)}" aria-label="Delete ${title}">Delete</button>
+          </span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+async function loadMyItems(user) {
+  try {
+    const supabase = await getSupabase();
+    const { data, error } = await supabase
+      .from("items")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    myItems = data || [];
+  } catch (error) {
+    console.warn("Could not load shelf items:", error);
+    myItems = [];
+  }
+  renderItems();
+}
+
+itemsEl?.addEventListener("click", async (event) => {
+  const editButton = event.target.closest("[data-item-edit]");
+  const claimButton = event.target.closest("[data-item-claimed]");
+  const deleteButton = event.target.closest("[data-item-delete]");
+
+  try {
+    const supabase = await getSupabase();
+
+    if (editButton) {
+      const item = myItems.find((entry) => entry.id === editButton.dataset.itemEdit);
+      if (!item) return;
+      const title = window.prompt("Item title", item.title)?.trim();
+      if (!title || title.length < 3 || title.length > 120) {
+        if (title !== null) showToast("Use a title between 3 and 120 characters.");
+        return;
+      }
+      const description = window.prompt("Description", item.description)?.trim();
+      if (!description || description.length < 5 || description.length > 500) {
+        if (description !== null) showToast("Write a description between 5 and 500 characters.");
+        return;
+      }
+      const { data, error } = await supabase
+        .from("items")
+        .update({ title, description })
+        .eq("id", item.id)
+        .select()
+        .single();
+      if (error) throw error;
+      myItems = myItems.map((entry) => (entry.id === data.id ? data : entry));
+      renderItems();
+      showToast("Item updated.");
+      return;
+    }
+
+    if (claimButton) {
+      const item = myItems.find((entry) => entry.id === claimButton.dataset.itemClaimed);
+      if (!item) return;
+      const claimed = ["Claimed", "Swapped"].includes(item.status);
+      const nextStatus = claimed ? "Available" : "Claimed";
+      const { data, error } = await supabase
+        .from("items")
+        .update({ status: nextStatus })
+        .eq("id", item.id)
+        .select()
+        .single();
+      if (error) throw error;
+      myItems = myItems.map((entry) => (entry.id === data.id ? data : entry));
+      renderItems();
+      showToast(nextStatus === "Available" ? "Marked as available." : "Marked as claimed.");
+      return;
+    }
+
+    if (deleteButton) {
+      const item = myItems.find((entry) => entry.id === deleteButton.dataset.itemDelete);
+      if (!item) return;
+      if (!window.confirm(`Delete "${item.title}"? This cannot be undone.`)) return;
+      const { error } = await supabase.from("items").delete().eq("id", item.id);
+      if (error) throw error;
+      myItems = myItems.filter((entry) => entry.id !== item.id);
+      renderItems();
+      showToast("Item deleted.");
+      const storagePath = getStoragePathFromUrl(item.image_url);
+      if (storagePath) {
+        supabase.storage.from("notes").remove([storagePath]).catch(() => {});
+      }
+    }
+  } catch (error) {
+    console.warn("Could not update the item:", error);
+    showToast(getFriendlyErrorMessage(error, "Could not update the item."));
+  }
+});
 
 /* -------------------------------------------------------------------------- */
 /* Load profile                                                               */

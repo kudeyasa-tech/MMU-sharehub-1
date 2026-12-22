@@ -1,5 +1,7 @@
 'use strict';
+import { fetchShelfItems } from "./items.js";
     const books = [];
+    let postedBooks = [];
 const grid = document.querySelector('#book-grid');
 const search = document.querySelector('#book-search');
 const clearSearch = document.querySelector('#clear-search');
@@ -101,6 +103,40 @@ function createCard(book) {
   card.append(stage, save, content);
   return card;
 }
+
+function createPostedCard(row) {
+  const card = make('article', 'card');
+  card.setAttribute('aria-labelledby', 'posted-title-' + row.id);
+  const stage = make('div', 'cover-stage');
+  if (row.image_url) {
+    const img = make('img', 'posted-book-img');
+    img.src = row.image_url;
+    img.alt = row.title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onerror = () => img.remove();
+    stage.append(img);
+  } else {
+    const cover = make('div', 'cover');
+    cover.setAttribute('aria-hidden', 'true');
+    cover.append(make('small', '', 'Student posted'), make('strong', '', row.title || 'Reference book'));
+    stage.append(cover);
+  }
+  const content = make('div', 'card-content');
+  const title = make('h2', '', row.title || 'Untitled');
+  title.id = 'posted-title-' + row.id;
+  const bottom = make('div', 'card-bottom');
+  const postedBy = make('span', 'publisher', 'Posted by ' + (row.uploader_name || 'a student'));
+  const discuss = make('a', 'read-link', 'Discuss');
+  discuss.href = 'messages.html?item=' + encodeURIComponent('reference-books:' + row.id) + '&title=' + encodeURIComponent(row.title || '');
+  discuss.setAttribute('aria-label', 'Discuss ' + (row.title || 'this book') + ' with a student');
+  bottom.append(postedBy, discuss);
+  content.append(make('p', 'category', row.category || 'Reference Books'), title,
+    make('p', 'description', row.description || ''), bottom);
+  card.append(stage, content);
+  return card;
+}
+
 function createEmpty() {
   const empty = make('div', 'empty');
   const post = make('a', 'btn outline', 'Post an item');
@@ -139,12 +175,17 @@ function render({ historyMode = 'replace' } = {}) {
     `${book.title} ${book.subject} ${book.topic} ${book.subtitle}`.toLocaleLowerCase('en-MY').includes(query));
   if (sort.value === 'title') filtered.sort((a, b) => collator.compare(a.title, b.title));
   if (sort.value === 'subject') filtered.sort((a, b) => collator.compare(a.subject, b.subject) || collator.compare(a.title, b.title));
-  count.textContent = `${filtered.length} ${savedOnly ? 'saved book' : 'reference book'}${filtered.length === 1 ? '' : 's'}${query ? ' found' : ''}`;
+  const postedFiltered = savedOnly ? [] : postedBooks.filter(row =>
+    (subject === 'all' || row.category === subject) &&
+    `${row.title} ${row.category} ${row.description}`.toLocaleLowerCase('en-MY').includes(query));
+  const shownCount = filtered.length + postedFiltered.length;
+  count.textContent = `Showing ${shownCount} of ${books.length + postedBooks.length} items`;
   document.querySelector('#saved-count').textContent = saved.size;
   savedToggle.setAttribute('aria-pressed', String(savedOnly));
   document.querySelectorAll('[data-subject]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subject === subject)));
   clearSearch.hidden = !search.value.length;
-  grid.replaceChildren(...(filtered.length ? filtered.map(createCard) : [createEmpty()]));
+  const cards = [...filtered.map(createCard), ...postedFiltered.map(createPostedCard)];
+  grid.replaceChildren(...(cards.length ? cards : [createEmpty()]));
   renderChips();
   syncUrl(historyMode);
 }
@@ -198,3 +239,6 @@ window.addEventListener('popstate', () => { readView(); render({ historyMode: nu
 document.querySelector('#year').textContent = new Date().getFullYear();
 readView();
 render();
+fetchShelfItems('reference-books')
+  .then((rows) => { postedBooks = rows || []; render({ historyMode: null }); })
+  .catch(() => { /* No posted books yet (or table not set up): empty state stays. */ });

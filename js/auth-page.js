@@ -38,20 +38,31 @@ const isResetMode = params.get("reset") === "1";
 let isSubmitting = false;
 let redirecting = false;
 
-/** Only allow a local page name such as upload.html in ?next=. */
+/** Only allow a safe internal relative path such as messages.html?item=clothing:3&title=… in ?next=. */
 function getDestination() {
-  const next = params.get("next");
-  if (
-    next &&
-    /^[a-z][a-z0-9-]*\.html$/i.test(next) &&
-    !/^(login|register)\.html$/i.test(next)
-  ) {
-    return next;
+  const next = String(params.get("next") || "").trim();
+  const isSafe =
+    next.length > 0 &&
+    next.length <= 500 &&
+    !next.includes("\\") &&
+    !next.includes("://") &&
+    !/[\u0000-\u001f\u007f]/.test(next) &&
+    /^\/?[a-z][a-z0-9-]*\.html(\?[a-zA-Z0-9_\-.~!$&'()*+,;=:@%/?#:[\] ]*)?$/i.test(next) &&
+    !/^\/?(login|register)\.html($|\?)/i.test(next);
+  if (isSafe) {
+    return next.startsWith("/") ? next.slice(1) : next;
   }
   return "profile.html";
 }
 
 const destination = getDestination();
+
+// Keep the intended destination when moving between Log in and Join free.
+if (destination !== "profile.html") {
+  document.querySelectorAll('a[href="login.html"], a[href="register.html"]').forEach((link) => {
+    link.href = `${link.getAttribute("href")}?next=${encodeURIComponent(destination)}`;
+  });
+}
 
 function showMessage(text, type = "info", target = message) {
   if (!target) return;

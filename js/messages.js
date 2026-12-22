@@ -301,6 +301,15 @@ list.addEventListener("click", (event) => {
   if (button) openConversation(button.dataset.conversation);
 });
 
+// Preserve the full target (including ?item=&title=) through the login gate,
+// so signing in lands back on this exact conversation pre-fill.
+{
+  const target = `${window.location.pathname.split("/").pop()}${window.location.search}`;
+  gate.querySelectorAll('a[href="login.html"], a[href="register.html"]').forEach((link) => {
+    link.href = `${link.getAttribute("href")}?next=${encodeURIComponent(target)}`;
+  });
+}
+
 newButton.addEventListener("click", () => showNewPanel(true));
 cancelNew.addEventListener("click", () => showNewPanel(false));
 newForm.addEventListener("submit", startConversation);
