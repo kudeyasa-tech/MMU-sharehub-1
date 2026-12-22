@@ -1,8 +1,7 @@
 # Supabase setup guide
 
 This guide takes you from an empty Supabase account to a project ready for the
-live site. The site still works offline with sample notes until you paste a
-config, so you do not need to finish this today.
+live site. Until you paste a config, libraries show honest empty states.
 
 **Cost:** Supabase Free is $0/month and needs **no credit card**.
 

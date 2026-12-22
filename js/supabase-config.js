@@ -17,7 +17,7 @@ export const supabaseAnonKey = "sb_publishable_DJo0nriE0WJ--oQs_yxTxg_Adxz8VyP";
 
 /**
  * True once both placeholders have been replaced. Until then the site stays
- * in guest mode with the offline sample notes.
+ * in guest mode and libraries simply show their empty states.
  */
 export const isSupabaseConfigured = [supabaseUrl, supabaseAnonKey].every(
   (value) => value && !String(value).startsWith("PASTE_")

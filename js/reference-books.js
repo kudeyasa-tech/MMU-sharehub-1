@@ -72,13 +72,20 @@ function createCard(book) {
   card.style.setProperty('--cover', book.color);
   card.style.setProperty('--stage', book.stage);
   const stage = make('div', 'cover-stage');
-  stage.setAttribute('aria-hidden', 'true');
+  // Generated cover stays behind as the fallback if the official artwork fails to load.
   const cover = make('div', 'cover');
   const coverTitle = make('strong', '', book.coverTitle.replace(/<br>/g, '\n'));
   coverTitle.style.whiteSpace = 'pre-line';
   cover.append(make('small', '', 'OpenStax · Free to read'), coverTitle,
     make('span', 'cover-mark', book.mark.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')));
-  stage.append(cover);
+  const coverImg = make('img', 'book-cover-img');
+  coverImg.src = 'assets/books/' + book.id + '.png';
+  coverImg.alt = book.title + ' — official OpenStax book cover';
+  coverImg.loading = 'lazy';
+  coverImg.decoding = 'async';
+  coverImg.onerror = () => coverImg.remove();
+  cover.setAttribute('aria-hidden', 'true');
+  stage.append(coverImg, cover);
   const save = make('button', 'save');
   save.type = 'button';
   save.dataset.save = book.id;

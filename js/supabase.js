@@ -2,7 +2,7 @@
  * Shared Supabase client
  * ----------------------
  * The Supabase JS SDK is loaded from a CDN only when a real config is present.
- * That keeps the sample-data site usable offline with no console errors.
+ * That keeps the site usable (with empty library states) and free of console errors when unconfigured.
  */
 
 import {

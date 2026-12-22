@@ -13,7 +13,14 @@
 import { getUserProfile, watchAuthState } from "./auth.js";
 import { deleteNote, getNotes, updateNote } from "./database.js";
 import { getFriendlyErrorMessage } from "./errors.js";
-import { FACULTIES, YEARS } from "./mock-data.js";
+const FACULTIES = [
+  "Computing & Informatics",
+  "Engineering",
+  "Business",
+  "Creative Multimedia",
+  "Applied Communication",
+];
+const YEARS = ["Year 1", "Year 2", "Year 3", "Year 4"];
 import { showToast } from "./main.js";
 import {
   escapeHtml,

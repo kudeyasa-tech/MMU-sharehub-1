@@ -17,7 +17,7 @@ export function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-/** "Aisyah Rahman" becomes "AR". */
+/** "Student Name" becomes "SN". */
 export function getInitials(name) {
   const parts = String(name || "?")
     .trim()
@@ -98,6 +98,11 @@ export function createNoteCard(note, options = {}) {
   const initials = escapeHtml(getInitials(note.uploader_name));
   const tone = getAvatarTone(note.uploader_name);
   const featuredClass = options.featured ? " note-card--featured" : "";
+  // Preview thumbnail: only the student's own uploaded file, and only when
+  // that file is itself an image. No stock or generated imagery is ever
+  // substituted for a real upload.
+  const isImageNote = ["jpg", "jpeg", "png"].includes(String(note.file_type || "").toLowerCase());
+  const previewSrc = isImageNote ? escapeHtml(safeFileUrl(note.file_url)) : "";
   const detailUrl = escapeHtml(`note.html?id=${encodeURIComponent(note.id)}`);
   const fileUrl = safeFileUrl(note.file_url);
   const previewUrl = fileUrl ? escapeHtml(fileUrl) : "";
@@ -111,6 +116,11 @@ export function createNoteCard(note, options = {}) {
         <span class="file-badge file-badge--${typeClass}">${fileType}</span>
         <span class="note-card__size">${escapeHtml(fileSize)}</span>
       </div>
+
+      ${previewSrc ? `<div class="note-card__preview">
+        <img src="${previewSrc}" alt="${title} — uploaded image" loading="lazy" decoding="async" onerror="this.closest('.note-card__preview').remove()">
+        <span class="file-badge file-badge--${typeClass} note-card__preview-badge">${fileType}</span>
+      </div>` : ""}
 
       <div class="note-card__body">
         <div class="note-card__tags">

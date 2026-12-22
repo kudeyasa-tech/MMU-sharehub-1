@@ -1,15 +1,12 @@
 /**
  * Data access layer
  * -----------------
- * When Supabase is configured, notes are read from the public `notes` table.
- * Without a config (or before the SQL migration is run), the site falls back to
- * local sample data so development never stops.
- *
- * Keeping data access in one file means page code does not need to change when
- * the backend switches on.
+ * Notes are read from the public `notes` table in Supabase. Only real
+ * student uploads are ever returned: when Supabase is not configured (or the
+ * table is empty) callers get an empty list and show an honest empty state.
+ * No substitute data is ever fabricated here.
  */
 
-import { sampleNotes } from "./mock-data.js";
 import { isUuid } from "./security.js";
 import { isSupabaseConfigured } from "./supabase-config.js";
 import { getSupabase } from "./supabase.js";
@@ -41,7 +38,7 @@ function rowToNote(row) {
  */
 export async function getNotes() {
   if (!isSupabaseConfigured) {
-    return [...sampleNotes];
+    return [];
   }
 
   try {
@@ -54,8 +51,7 @@ export async function getNotes() {
     if (error) throw error;
     return (data || []).map(rowToNote);
   } catch (error) {
-    // A live project with a missing table should show an empty library, not
-    // pretend that sample notes are real uploads.
+    // A live project with a missing table should show an empty library.
     const missingTable =
       error?.code === "PGRST205" ||
       String(error?.message || "").includes("Could not find the table");
@@ -80,9 +76,7 @@ export async function getNoteById(id) {
   const key = String(id || "");
 
   if (!isUuid(key)) {
-    return isSupabaseConfigured
-      ? undefined
-      : sampleNotes.find((note) => note.id === key);
+    return undefined;
   }
 
   const supabase = await getSupabase();

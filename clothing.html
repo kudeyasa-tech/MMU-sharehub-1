@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore clothing shared by the MMU ShareHub community.">
+  <meta name="description" content="Swap or give away clothing shared by MMU students — hoodies, tees, blazers and everyday campus wear, free to take or open to a swap.">
   <meta name="theme-color" content="#183a5a">
   <title>Clothing — MMU ShareHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,50 +54,105 @@
 
   <main id="main">
     <div class="container">
-      <section id="clothing">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Clothing</span>
+      </nav>
 
-    <h1>Clothing</h1>
-    <p>Explore clothes shared by our community.</p>
+      <section id="clothing" class="clo" aria-labelledby="clo-title">
+        <header class="clo-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> COMMUNITY SHELF</span>
+            <h1 id="clo-title" class="clo-title">Clothing</h1>
+            <p class="clo-sub">Swap or give away campus wear — hoodies, tees, blazers and everyday pieces from other MMU students, free to take or open to a swap.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="upload.html?shelf=clothing">Share an item</a>
+        </header>
 
-    <article>
-        <h2>Clothing Item 1</h2>
-        <p>Clothing Name:</p>
-        <p>Category:</p>
-        <p>Size:</p>
-        <p>Condition:</p>
-        <p>Description:</p>
-        <p>Status: Available</p>
-        <a class="btn btn-ghost btn-sm" href="messages.html?item=clothing%3A1&amp;title=Clothing%20Item%201">Message about this item</a>
-    </article>
+        <form class="clo-filters" id="clo-filters" role="search">
+          <label class="clo-search">
+            <span class="clo-field-label">Search clothing</span>
+            <input id="clo-q" type="search" placeholder="Try hoodie, blazer or Cyberjaya" autocomplete="off">
+          </label>
+          <label>
+            <span class="clo-field-label">Availability</span>
+            <select id="clo-availability">
+              <option value="">All</option>
+              <option value="free">Free to take</option>
+              <option value="swap">Open to exchange / Swap</option>
+            </select>
+          </label>
+          <label>
+            <span class="clo-field-label">Category</span>
+            <select id="clo-category">
+              <option value="">All categories</option>
+              <option>Tops</option>
+              <option>Bottoms</option>
+              <option>Outerwear / Hoodies</option>
+              <option>Formal / Presentation</option>
+              <option>Sports / Activewear</option>
+              <option>Footwear</option>
+              <option>Accessories</option>
+            </select>
+          </label>
+          <label>
+            <span class="clo-field-label">Size</span>
+            <select id="clo-size">
+              <option value="">All sizes</option>
+              <option>XS</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>Free Size</option>
+            </select>
+          </label>
+          <label>
+            <span class="clo-field-label">Condition</span>
+            <select id="clo-condition">
+              <option value="">All conditions</option>
+              <option>Like new</option>
+              <option>Good</option>
+              <option>Gently used</option>
+            </select>
+          </label>
+          <label>
+            <span class="clo-field-label">Campus</span>
+            <select id="clo-campus">
+              <option value="">All campuses</option>
+              <option>Cyberjaya</option>
+              <option>Melaka</option>
+            </select>
+          </label>
+          <button type="reset" class="clo-reset">Clear filters</button>
+        </form>
 
-    <hr>
+        <div class="clo-summary">
+          <p class="clo-count" id="clo-count" role="status" aria-live="polite"></p>
+          <label class="clo-sort">Sort by
+            <select id="clo-sort" aria-label="Sort listings">
+              <option value="newest">Newest</option>
+              <option value="category">Category</option>
+              <option value="availability">Availability</option>
+            </select>
+          </label>
+        </div>
 
-    <article>
-        <h2>Clothing Item 2</h2>
-        <p>Clothing Name:</p>
-        <p>Category:</p>
-        <p>Size:</p>
-        <p>Condition:</p>
-        <p>Description:</p>
-        <p>Status: Available</p>
-        <a class="btn btn-ghost btn-sm" href="messages.html?item=clothing%3A2&amp;title=Clothing%20Item%202">Message about this item</a>
-    </article>
+        <section class="clo-grid" id="clo-grid" aria-label="Clothing listings"></section>
 
-    <hr>
+        <div id="clo-empty" class="clo-empty" hidden>
+          <h2 id="clo-empty-title">Loading…</h2>
+          <p id="clo-empty-text">Loading items shared by students…</p>
+          <button class="btn btn-ghost btn-sm" id="clo-reset-all" type="button">Show all items</button>
+        </div>
 
-    <article>
-        <h2>Clothing Item 3</h2>
-        <p>Clothing Name:</p>
-        <p>Category:</p>
-        <p>Size:</p>
-        <p>Condition:</p>
-        <p>Description:</p>
-        <p>Status: Available</p>
-        <a class="btn btn-ghost btn-sm" href="messages.html?item=clothing%3A3&amp;title=Clothing%20Item%203">Message about this item</a>
-    </article>
-
-</section>
+        <noscript>Enable JavaScript to search, filter and view the clothing listings.</noscript>
+      </section>
     </div>
+
+    <dialog class="clo-dialog" id="clo-dialog" aria-labelledby="clo-detail-title">
+      <button type="button" class="clo-close" aria-label="Close details">×</button>
+      <div id="clo-detail"></div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -123,6 +178,6 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
-  <script src="js/clothing.js"></script>
+  <script type="module" src="js/clothing.js"></script>
 </body>
 </html>

@@ -128,12 +128,35 @@
   flex-direction: column;
   min-width: 0;
 }
-#main.ea canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.15;
+#main.ea .ea-pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+#main.ea .ea-pic__fallback {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 56px;
+  height: 56px;
+  stroke: var(--rule-dark);
+  fill: none;
+  stroke-width: 1.4;
+}
+#main.ea .ea-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+#main.ea article:hover .ea-photo { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  #main.ea .ea-photo { transition: none; }
+  #main.ea article:hover .ea-photo { transform: none; }
 }
 #main.ea .info {
   display: flex;

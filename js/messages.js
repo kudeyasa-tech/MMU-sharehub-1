@@ -218,7 +218,7 @@ async function applyUrlHints() {
 
   if (params.has("item")) itemKeyInput.value = itemKey;
   if (params.has("title")) itemTitleInput.value = params.get("title");
-  if (to || params.has("item")) showNewPanel(true);
+  if (to || params.has("item") || params.has("title")) showNewPanel(true);
 }
 
 async function startConversation(event) {

@@ -1,6 +1,9 @@
 'use strict';
 
-/* MMU ShareHub — Other page listings and filters. */
+/* MMU ShareHub — Other shelf. Listings come only from real student posts
+   in the `items` table (see js/items.js). */
+
+import { availabilityKey, fetchShelfItems, postedLabel } from "./items.js";
 
 const CATEGORIES = [
   { id: 'everyday', name: 'Everyday Essentials', icon: 'drop', desc: 'The small things that make campus days easier — bottles, umbrellas, lunch boxes and more.' },
@@ -17,30 +20,6 @@ const AVAILABILITY = {
 };
 
 const CONDITIONS = ['Like new', 'Good', 'Fair', 'Well used'];
-
-const LISTINGS = [
-  { id: 'o1', category: 'everyday', title: 'Insulated water bottle, 750 ml', description: 'Stainless steel, keeps drinks cold through a long lecture. Clean, with no leaks or dents.', condition: 'Like new', availability: 'free', image: '', student: { name: 'Lina A.', info: 'Computing, Year 1' }, posted: 'Today' },
-  { id: 'o2', category: 'everyday', title: 'Compact folding umbrella', description: 'Small enough for a backpack and handy during sudden rain between blocks. Opens and closes smoothly.', condition: 'Good', availability: 'both', wanted: 'A phone stand or small notebook', image: '', student: { name: 'Omar K.', info: 'Engineering, Year 2' }, posted: '2 days ago' },
-  { id: 'o3', category: 'everyday', title: 'Lunch box with cutlery', description: 'Two compartments with a fork and spoon included. Well used but washed and in good shape.', condition: 'Good', availability: 'free', image: '', student: { name: 'Nour H.', info: 'Law, Year 1' }, posted: 'Yesterday' },
-  { id: 'o4', category: 'everyday', title: 'Reusable face masks, pack of 4', description: 'Washable cotton masks in assorted colours. Worn a handful of times and freshly laundered.', condition: 'Fair', availability: 'free', image: '', student: { name: 'Sara M.', info: 'Business, Year 3' }, posted: '1 week ago' },
-
-  { id: 'o5', category: 'bags', title: 'Canvas tote bag', description: 'Sturdy bag for carrying books between classes. Lightly used, with no tears or stains.', condition: 'Good', availability: 'free', image: '', student: { name: 'Maya S.', info: 'Design, Year 1' }, posted: 'Today' },
-  { id: 'o6', category: 'bags', title: 'Padded laptop sleeve, 14 inch', description: 'Slim sleeve with a front pocket for a charger. Fits most 13 to 14 inch laptops.', condition: 'Like new', availability: 'exchange', wanted: 'A 15 inch sleeve or a small backpack', image: '', student: { name: 'Adam R.', info: 'Computing, Year 2' }, posted: '3 days ago' },
-  { id: 'o7', category: 'bags', title: 'Small daypack', description: 'Lightweight backpack with two zip pockets. Some wear on the straps, zips work well.', condition: 'Fair', availability: 'both', wanted: 'A reusable water bottle', image: '', student: { name: 'Yusuf T.', info: 'Architecture, Year 2' }, posted: '5 days ago' },
-
-  { id: 'o8', category: 'home', title: 'LED desk lamp', description: 'Adjustable lamp with three brightness settings. Perfect for late-night study in a shared room.', condition: 'Good', availability: 'exchange', wanted: 'A small desk fan or extension cord', image: '', student: { name: 'Hana B.', info: 'Education, Year 2' }, posted: 'Today' },
-  { id: 'o9', category: 'home', title: 'Fleece blanket, single bed', description: 'Soft and warm, freshly washed. A few small marks that are barely visible.', condition: 'Like new', availability: 'free', image: '', student: { name: 'Leen G.', info: 'Medicine, Year 1' }, posted: '2 days ago' },
-  { id: 'o10', category: 'home', title: 'Storage boxes, set of 3', description: 'Foldable fabric boxes in neutral colours. Ideal for keeping a desk or wardrobe tidy.', condition: 'Fair', availability: 'free', image: '', student: { name: 'Karim D.', info: 'Science, Year 3' }, posted: '1 week ago' },
-
-  { id: 'o11', category: 'sports', title: 'Yoga mat, 6 mm', description: 'Good grip and light signs of use. Comes with a simple carrying strap.', condition: 'Good', availability: 'both', wanted: 'Resistance bands', image: '', student: { name: 'Dana F.', info: 'Psychology, Year 2' }, posted: '4 days ago' },
-  { id: 'o12', category: 'sports', title: 'Adjustable dumbbells, pair', description: 'A compact set that adjusts up to 10 kg each. Slight scratches on the plates only.', condition: 'Good', availability: 'exchange', wanted: 'A skipping rope or gym bag', image: '', student: { name: 'Ali J.', info: 'Engineering, Year 1' }, posted: '6 days ago' },
-  { id: 'o13', category: 'sports', title: 'Football, size 5', description: 'Holds air well and has plenty of life left. Great for a casual game on the field.', condition: 'Fair', availability: 'free', image: '', student: { name: 'Tariq L.', info: 'Business, Year 3' }, posted: '1 week ago' },
-
-  { id: 'o14', category: 'campus', title: 'Cork notice board, A3', description: 'Neat frame with a few pin marks. Useful for timetables, reminders and photos.', condition: 'Good', availability: 'free', image: '', student: { name: 'Jana O.', info: 'Design, Year 2' }, posted: 'Yesterday' },
-  { id: 'o15', category: 'campus', title: 'Poster frames, A3 (2)', description: 'Simple black frames with clear fronts. One clip is missing but they still hang fine.', condition: 'Like new', availability: 'both', wanted: 'A whiteboard marker set', image: '', student: { name: 'Faisal W.', info: 'Architecture, Year 1' }, posted: '3 days ago' },
-  { id: 'o16', category: 'campus', title: 'Foldable laundry basket', description: 'Lightweight and easy to store when not in use. Clean and ready to go.', condition: 'Fair', availability: 'free', image: '', student: { name: 'Mina E.', info: 'Law, Year 2' }, posted: '5 days ago' },
-  { id: 'o17', category: 'campus', title: 'Small desk fan', description: 'Quiet on the low setting and folds flat for travel. Ideal for a warm study room.', condition: 'Good', availability: 'exchange', wanted: 'An LED desk lamp', image: '', student: { name: 'Zaid P.', info: 'Computing, Year 3' }, posted: 'Today' }
-];
 
 const ICONS = {
   drop: '<path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/>',
@@ -59,6 +38,8 @@ if (root) {
   const search = root.querySelector('#oth-q');
   let active = CATEGORIES[0].id;
   let avail = 'all';
+  let listings = [];
+  let loadState = 'loading';
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
@@ -67,12 +48,27 @@ if (root) {
   }
 
   function categoryOf(id) {
-    return CATEGORIES.find((category) => category.id === id);
+    return CATEGORIES.find((category) => category.id === id) || CATEGORIES[0];
   }
 
   function initials(name) {
     return String(name).split(/\s+/).filter(Boolean).slice(0, 2)
-      .map((word) => word[0].toUpperCase()).join('');
+      .map((word) => word[0].toUpperCase()).join('') || '?';
+  }
+
+  function toListing(row) {
+    return {
+      id: row.id,
+      category: row.category,
+      title: row.title,
+      description: row.description || '',
+      condition: row.condition || '',
+      availability: availabilityKey(row.availability),
+      wanted: row.wanted || '',
+      image: row.image_url || '',
+      student: { name: row.uploader_name || 'Student', info: row.campus || '' },
+      posted: postedLabel(row.created_at)
+    };
   }
 
   function matchesFilters(listing, ignoreCategory) {
@@ -90,7 +86,7 @@ if (root) {
 
   function renderTabs() {
     tabs.innerHTML = CATEGORIES.map((category) => {
-      const count = LISTINGS.filter((listing) => listing.category === category.id && matchesFilters(listing, true)).length;
+      const count = listings.filter((listing) => listing.category === category.id && matchesFilters(listing, true)).length;
       const selected = category.id === active;
       return `<button class="oth-tab" role="tab" type="button" data-cat="${esc(category.id)}" aria-selected="${selected}" aria-controls="oth-grid" tabindex="${selected ? 0 : -1}">` +
         `${esc(category.name)}<span class="oth-count">${count}</span></button>`;
@@ -107,7 +103,7 @@ if (root) {
   function renderCard(listing) {
     const category = categoryOf(listing.category);
     const image = listing.image
-      ? `<img src="${esc(listing.image)}" alt="${esc(listing.title)}" loading="lazy">`
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[category.icon]}</svg><img src="${esc(listing.image)}" alt="${esc(listing.title)}" loading="lazy" decoding="async" onerror="this.remove()">`
       : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[category.icon]}</svg>`;
     const level = CONDITIONS.indexOf(listing.condition);
     const filled = level < 0 ? 0 : CONDITIONS.length - level;
@@ -121,7 +117,7 @@ if (root) {
         `<h2 class="oth-name">${esc(listing.title)}</h2>` +
         `<p class="oth-text">${esc(listing.description)}</p>` +
         `<div class="oth-meta">` +
-          `<span class="oth-cond" title="Condition"><span class="oth-dots" aria-hidden="true">${dots}</span>${esc(listing.condition)}</span>` +
+          (listing.condition ? `<span class="oth-cond" title="Condition"><span class="oth-dots" aria-hidden="true">${dots}</span>${esc(listing.condition)}</span>` : '') +
           (listing.wanted ? `<span class="oth-want">Wants: <b>${esc(listing.wanted)}</b></span>` : '') +
         `</div>` +
         `<div class="oth-foot">` +
@@ -135,11 +131,25 @@ if (root) {
 
   function renderGrid() {
     const category = categoryOf(active);
-    const list = LISTINGS.filter((listing) => matchesFilters(listing, false));
+    if (loadState === 'loading') {
+      desc.textContent = 'Loading student posts…';
+      grid.innerHTML = '<p class="oth-empty">Loading items shared by students…</p>';
+      return;
+    }
+    if (loadState === 'error') {
+      desc.textContent = category.desc;
+      grid.innerHTML = '<div class="oth-empty"><strong>Couldn\'t load this shelf.</strong>Check your connection and try again.<br><button class="btn btn-ghost btn-sm" type="button" data-retry>Retry</button></div>';
+      return;
+    }
+    const list = listings.filter((listing) => matchesFilters(listing, false));
     desc.textContent = `${category.desc} ${list.length} ${list.length === 1 ? 'listing' : 'listings'}.`;
-    grid.innerHTML = list.length
-      ? list.map(renderCard).join('')
-      : '<p class="oth-empty"><strong>No listings match yet.</strong> Try another category, clear the search, or <a href="upload.html">post an item</a> of your own.</p>';
+    if (!listings.length) {
+      grid.innerHTML = '<p class="oth-empty"><strong>No items shared in this category yet.</strong>Be the first student to post one — <a href="upload.html?shelf=other">post an item</a>.</p>';
+    } else if (!list.length) {
+      grid.innerHTML = '<p class="oth-empty"><strong>No listings match yet.</strong>Try another category, clear the search, or <a href="upload.html?shelf=other">post an item</a> of your own.</p>';
+    } else {
+      grid.innerHTML = list.map(renderCard).join('');
+    }
   }
 
   function render() {
@@ -148,10 +158,26 @@ if (root) {
     renderGrid();
   }
 
+  async function loadItems() {
+    loadState = 'loading';
+    render();
+    try {
+      const rows = await fetchShelfItems('other');
+      listings = rows.map(toListing);
+      loadState = 'ready';
+    } catch (error) {
+      console.error('Could not load other items:', error);
+      loadState = 'error';
+    }
+    const countEl = document.querySelector('[data-other-count]');
+    if (countEl) countEl.textContent = loadState === 'ready' ? `${listings.length} student-shared listings` : 'Community shelf';
+    render();
+  }
+
   function selectCategory(id, focusTab) {
     active = id;
     render();
-    if (focusTab) tabs.querySelector(`[data-cat="${id}"]`).focus();
+    if (focusTab) tabs.querySelector(`[data-cat="${id}"]`)?.focus();
   }
 
   tabs.addEventListener('click', (event) => {
@@ -179,13 +205,14 @@ if (root) {
     render();
   });
 
+  grid.addEventListener('click', (event) => {
+    if (event.target.closest('[data-retry]')) loadItems();
+  });
+
   search.addEventListener('input', () => {
     renderTabs();
     renderGrid();
   });
 
-  const count = document.querySelector('[data-other-count]');
-  if (count) count.textContent = `${LISTINGS.length} community listings`;
-
-  render();
+  loadItems();
 }

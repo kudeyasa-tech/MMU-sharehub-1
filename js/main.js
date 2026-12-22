@@ -4,7 +4,7 @@
  * - Mobile navigation
  * - Active navigation link
  * - Password show/hide
- * - Demo messages for sample notes
+ * - Note preview/download actions
  * - Session-aware navbar
  * - Upload/profile sign-in gates
  * - Home page "recent notes" list
@@ -139,7 +139,7 @@ export function showToast(message) {
   }, 4500);
 }
 
-/* Note actions: real files first, sample-data demo fallback second. */
+/* Note actions: real uploaded files only. */
 document.addEventListener("click", (event) => {
   const preview = event.target.closest("[data-preview-url]");
   if (preview) {
@@ -183,14 +183,14 @@ document.addEventListener("click", (event) => {
   if (action === "preview") {
     showToast(
       title
-        ? `“${title}” is one of the sample notes. Real files open in a new tab.`
-        : "This is one of the sample notes."
+        ? `“${title}” has no file attached yet.`
+        : "This item has no file attached yet."
     );
     return;
   }
 
   if (action === "download") {
-    showToast("Downloads only work on real uploads. This one is a sample.");
+    showToast("This item has no downloadable file yet.");
     return;
   }
 

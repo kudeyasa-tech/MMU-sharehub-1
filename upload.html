@@ -98,14 +98,24 @@
           <form class="upload-form" id="upload-form">
             <div class="form-grid">
               <div class="form-field form-field--full">
+                <label for="item-shelf">What are you sharing?</label>
+                <select id="item-shelf" name="shelf">
+                  <option value="">Study notes (upload a file)</option>
+                  <option value="clothing">Clothing item</option>
+                  <option value="stationery">Stationery item</option>
+                  <option value="electronic-accessories">Electronic accessory</option>
+                  <option value="other">Another item</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
                 <label for="note-title">Title</label>
                 <input id="note-title" name="title" type="text" minlength="5" maxlength="100" placeholder="Database Systems — Normalization and SQL, Final 2025" required>
               </div>
-              <div class="form-field">
+              <div class="form-field" data-notes-only>
                 <label for="note-subject">Subject</label>
                 <input id="note-subject" name="subject" type="text" minlength="2" maxlength="60" placeholder="Database Systems" required>
               </div>
-              <div class="form-field">
+              <div class="form-field" data-notes-only>
                 <label for="note-faculty">Faculty</label>
                 <select id="note-faculty" name="faculty" required>
                   <option value="">Select a faculty</option>
@@ -116,7 +126,7 @@
                   <option value="Applied Communication">Applied Communication</option>
                 </select>
               </div>
-              <div class="form-field">
+              <div class="form-field" data-notes-only>
                 <label for="note-year">Year</label>
                 <select id="note-year" name="year" required>
                   <option value="">Select a year</option>
@@ -130,7 +140,7 @@
                 <label for="note-description">Short description</label>
                 <textarea id="note-description" name="description" minlength="10" maxlength="500" placeholder="Normalization up to 3NF, ER diagrams and the SQL questions that kept coming up." required></textarea>
               </div>
-              <div class="form-field form-field--full">
+              <div class="form-field form-field--full" data-notes-only>
                 <label class="dropzone">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg>
                   <strong>Choose a file or drag it here</strong>
@@ -139,6 +149,67 @@
                 </label>
                 <div class="selected-file" id="selected-file" aria-live="polite"></div>
                 <progress class="progress" id="upload-progress" max="100" value="0" aria-label="Upload progress">0%</progress>
+              </div>
+              <div id="item-fields" hidden>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="item-category">Category</label>
+                    <select id="item-category" name="itemCategory"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="item-condition">Condition</label>
+                    <select id="item-condition" name="itemCondition">
+                      <option value="">Not specified</option>
+                      <option>Like new</option>
+                      <option>Good</option>
+                      <option>Gently used</option>
+                      <option>Fair</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="item-availability">Availability</label>
+                    <select id="item-availability" name="itemAvailability">
+                      <option value="free">Free to take</option>
+                      <option value="exchange">Open to exchange / Swap</option>
+                      <option value="both">Free or open to exchange</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="item-campus">Campus</label>
+                    <select id="item-campus" name="itemCampus">
+                      <option value="">Not specified</option>
+                      <option>Cyberjaya</option>
+                      <option>Melaka</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="item-size">Size <span>(clothing/footwear)</span></label>
+                    <select id="item-size" name="itemSize">
+                      <option value="">Not specified</option>
+                      <option>XS</option>
+                      <option>S</option>
+                      <option>M</option>
+                      <option>L</option>
+                      <option>XL</option>
+                      <option>Free Size</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="item-pickup">Pickup point <span>(optional)</span></label>
+                    <input id="item-pickup" name="itemPickup" type="text" maxlength="120" placeholder="Library entrance, Cyberjaya">
+                  </div>
+                  <div class="form-field form-field--full">
+                    <label for="item-wanted">Open to swap for <span>(optional)</span></label>
+                    <input id="item-wanted" name="itemWanted" type="text" maxlength="200" placeholder="Only needed if you chose “Open to exchange”.">
+                  </div>
+                  <div class="form-field form-field--full">
+                    <label for="item-photo">Photo of your item <span>(optional — JPG or PNG)</span></label>
+                    <input id="item-photo" name="itemPhoto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                    <span class="form-hint">Use your own photo of the actual item. It appears on the shelf exactly as uploaded.</span>
+                    <img id="item-photo-preview" class="item-photo-preview" alt="" hidden>
+                    <div class="selected-file" id="item-photo-selected" aria-live="polite"></div>
+                  </div>
+                </div>
               </div>
             </div>
 

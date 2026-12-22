@@ -202,6 +202,98 @@ form?.querySelectorAll("input, select, textarea").forEach((field) => {
 /* Publish                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------- */
+/* Shelf item mode                                                             */
+/* -------------------------------------------------------------------------- */
+
+const shelfSelect = document.getElementById("item-shelf");
+const itemFields = document.getElementById("item-fields");
+const itemCategory = document.getElementById("item-category");
+const itemPhoto = document.getElementById("item-photo");
+const itemPhotoPreview = document.getElementById("item-photo-preview");
+const itemPhotoSelected = document.getElementById("item-photo-selected");
+const notesOnlyFields = [...document.querySelectorAll("[data-notes-only]")];
+
+const CATEGORIES_BY_SHELF = {
+  clothing: ["Tops", "Bottoms", "Outerwear / Hoodies", "Formal / Presentation", "Sports / Activewear", "Footwear", "Accessories"],
+  stationery: [
+    ["writing", "Writing Supplies"], ["paper", "Paper & Notebooks"], ["desk", "Desk Essentials"],
+    ["correction", "Correction & Erasing"], ["storage", "Stationery Accessories"],
+  ],
+  "electronic-accessories": ["Chargers", "Cables", "Adapters", "Mice", "Keyboards", "Other accessories"],
+  other: [
+    ["everyday", "Everyday Essentials"], ["bags", "Bags & Carry"], ["home", "Home & Dorm"],
+    ["sports", "Sports & Outdoors"], ["campus", "Campus Extras"],
+  ],
+};
+
+function fillItemCategories(shelf) {
+  if (!itemCategory) return;
+  const options = (CATEGORIES_BY_SHELF[shelf] || []).map((entry) =>
+    Array.isArray(entry) ? { value: entry[0], label: entry[1] } : { value: entry, label: entry }
+  );
+  itemCategory.replaceChildren(new Option("Select a category", ""));
+  for (const { value, label } of options) itemCategory.add(new Option(label, value));
+}
+
+function applyShelfMode() {
+  const shelf = shelfSelect?.value || "";
+  const isItem = Boolean(shelf);
+  itemFields.hidden = !isItem;
+  if (itemCategory) itemCategory.required = isItem;
+  for (const field of notesOnlyFields) {
+    field.hidden = isItem;
+    field.querySelectorAll("input, select").forEach((control) => {
+      if (control === fileInput) control.required = !isItem;
+      else control.required = !isItem;
+    });
+  }
+  if (isItem) fillItemCategories(shelf);
+}
+
+if (shelfSelect) {
+  const preset = new URLSearchParams(window.location.search).get("shelf") || "";
+  if (CATEGORIES_BY_SHELF[preset]) shelfSelect.value = preset;
+  shelfSelect.addEventListener("change", applyShelfMode);
+  applyShelfMode();
+}
+
+function validateItemPhoto(file) {
+  if (!file) return { valid: true };
+  const okType = ["image/jpeg", "image/png"].includes(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+  if (!okType) return { valid: false, error: "Photo must be a JPG or PNG image." };
+  if (file.size > 20 * 1024 * 1024) return { valid: false, error: "Photo must be under 20 MB." };
+  return { valid: true };
+}
+
+itemPhoto?.addEventListener("change", () => {
+  clearMessage();
+  const file = itemPhoto.files?.[0];
+  if (!file) {
+    itemPhotoPreview.hidden = true;
+    itemPhotoSelected.classList.remove("is-visible", "is-error");
+    itemPhotoSelected.textContent = "";
+    return;
+  }
+  const result = validateItemPhoto(file);
+  itemPhotoSelected.classList.add("is-visible");
+  itemPhotoSelected.classList.toggle("is-error", !result.valid);
+  if (!result.valid) {
+    itemPhotoSelected.textContent = result.error;
+    itemPhoto.value = "";
+    itemPhotoPreview.hidden = true;
+    return;
+  }
+  itemPhotoSelected.textContent = `${file.name} · ${formatFileSize(file.size)} · ready to upload`;
+  itemPhotoPreview.src = URL.createObjectURL(file);
+  itemPhotoPreview.alt = `Preview of ${file.name}`;
+  itemPhotoPreview.hidden = false;
+});
+
+/* -------------------------------------------------------------------------- */
+/* Publish                                                                     */
+/* -------------------------------------------------------------------------- */
+
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearMessage();
@@ -216,34 +308,52 @@ form?.addEventListener("submit", async (event) => {
   }
 
   const data = new FormData(form);
+  const shelf = String(data.get("shelf") || "").trim();
   const title = String(data.get("title") || "").trim();
   const subject = String(data.get("subject") || "").trim();
   const faculty = String(data.get("faculty") || "");
   const year = String(data.get("year") || "");
   const description = String(data.get("description") || "").trim();
   const file = fileInput?.files?.[0];
+  const isItem = Boolean(shelf && CATEGORIES_BY_SHELF[shelf]);
 
   if (title.length < 5 || title.length > 100) {
     showMessage("Use a title between 5 and 100 characters.", "error");
-    return;
-  }
-  if (subject.length < 2 || subject.length > 60) {
-    showMessage("Use a subject between 2 and 60 characters.", "error");
     return;
   }
   if (description.length < 10 || description.length > 500) {
     showMessage("Write a description between 10 and 500 characters.", "error");
     return;
   }
-  if (!faculty || !year) {
-    showMessage("Choose a faculty and a year.", "error");
-    return;
-  }
 
-  const fileResult = validateNoteFile(file);
-  if (!fileResult.valid) {
-    showMessage(fileResult.error, "error");
-    return;
+  let category = "";
+  let photoFile = null;
+  if (isItem) {
+    category = String(data.get("itemCategory") || "").trim();
+    if (!category) {
+      showMessage("Choose a category for your item.", "error");
+      return;
+    }
+    photoFile = itemPhoto?.files?.[0] || null;
+    const photoResult = validateItemPhoto(photoFile);
+    if (!photoResult.valid) {
+      showMessage(photoResult.error, "error");
+      return;
+    }
+  } else {
+    if (subject.length < 2 || subject.length > 60) {
+      showMessage("Use a subject between 2 and 60 characters.", "error");
+      return;
+    }
+    if (!faculty || !year) {
+      showMessage("Choose a faculty and a year.", "error");
+      return;
+    }
+    const fileResult = validateNoteFile(file);
+    if (!fileResult.valid) {
+      showMessage(fileResult.error, "error");
+      return;
+    }
   }
 
   setLoading(true);
@@ -264,6 +374,67 @@ form?.addEventListener("submit", async (event) => {
     }
 
     const user = session.user;
+
+    let uploaderName =
+      user.user_metadata?.full_name ||
+      String(user.email || "").split("@")[0] ||
+      "Student";
+
+    try {
+      const profile = await getUserProfile(user);
+      if (profile?.name) uploaderName = profile.name;
+    } catch {
+      // Auth metadata is a good enough fallback.
+    }
+
+    if (uploaderName.length < 2) uploaderName = "Student";
+    uploaderName = uploaderName.slice(0, 80);
+
+    if (isItem) {
+      const itemId = crypto.randomUUID();
+      let imageUrl = null;
+
+      if (photoFile) {
+        const safePhoto = sanitiseFileName(photoFile.name) || "photo.jpg";
+        uploadedPath = `notes/${user.id}/${itemId}/${safePhoto}`;
+        await uploadFile(uploadedPath, photoFile, session.access_token);
+        const { data: publicData } = supabase.storage
+          .from("notes")
+          .getPublicUrl(uploadedPath);
+        if (!publicData?.publicUrl) {
+          const error = new Error("Could not build a public photo URL. Check the notes bucket.");
+          error.code = "app/config";
+          throw error;
+        }
+        imageUrl = publicData.publicUrl;
+      }
+
+      const { error: insertError } = await supabase.from("items").insert({
+        id: itemId,
+        shelf,
+        category,
+        title,
+        description,
+        details: null,
+        condition: String(data.get("itemCondition") || "") || null,
+        availability: String(data.get("itemAvailability") || "free"),
+        size: String(data.get("itemSize") || "") || null,
+        campus: String(data.get("itemCampus") || "") || null,
+        pickup: String(data.get("itemPickup") || "").trim() || null,
+        wanted: String(data.get("itemWanted") || "").trim() || null,
+        status: "Available",
+        image_url: imageUrl,
+        user_id: user.id,
+        uploader_name: uploaderName,
+      });
+      if (insertError) throw insertError;
+
+      showMessage("Your item is live on the shelf. Taking you there…", "success");
+      window.location.assign(`${shelf}.html?published=1`);
+      return;
+    }
+
+    const fileResult = validateNoteFile(file);
     const noteId = crypto.randomUUID();
     const safeName = sanitiseFileName(file.name) || `note.${fileResult.extension}`;
     const path = `notes/${user.id}/${noteId}/${safeName}`;
@@ -282,20 +453,6 @@ form?.addEventListener("submit", async (event) => {
       throw error;
     }
 
-    let uploaderName =
-      user.user_metadata?.full_name ||
-      String(user.email || "").split("@")[0] ||
-      "Student";
-
-    try {
-      const profile = await getUserProfile(user);
-      if (profile?.name) uploaderName = profile.name;
-    } catch {
-      // Auth metadata is a good enough fallback.
-    }
-
-    if (uploaderName.length < 2) uploaderName = "Student";
-
     await createNote({
       id: noteId,
       title,
@@ -307,7 +464,7 @@ form?.addEventListener("submit", async (event) => {
       file_type: getFileTypeLabel(file.name),
       file_size: file.size,
       uploader_id: user.id,
-      uploader_name: uploaderName.slice(0, 80),
+      uploader_name: uploaderName,
     });
 
     showMessage("Your note is live in the library. Taking you there…", "success");
