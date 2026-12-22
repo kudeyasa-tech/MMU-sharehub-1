@@ -1,12 +1,5 @@
 'use strict';
-    const books = [
-      {id:'computer-science',title:'Introduction to Computer Science',coverTitle:'Computer<br>Science',subject:'Computing',subtitle:'Foundations · OpenStax',description:'Explore algorithms, computer systems, networks and the ideas behind everyday technology.',topic:'algorithms hardware software networks cybersecurity',color:'#22564a',stage:'#eaf1ec',mark:'{ }',url:'https://openstax.org/books/introduction-computer-science/pages/1-introduction'},
-      {id:'calculus',title:'Calculus Volume 1',coverTitle:'Calculus<br>Volume 1',subject:'Mathematics',subtitle:'Volume 1 · OpenStax',description:'Build your understanding of functions, limits, derivatives and integration, one concept at a time.',topic:'limits derivatives integrals differentiation functions',color:'#936353',stage:'#f0e7df',mark:'∫',url:'https://openstax.org/books/calculus-volume-1/pages/1-introduction'},
-      {id:'physics',title:'University Physics Volume 1',coverTitle:'University<br>Physics',subject:'Engineering',subtitle:'Volume 1 · OpenStax',description:'Work through motion, forces, energy and waves with a calculus-based introduction to physics.',topic:'physics mechanics waves energy forces motion',color:'#596c57',stage:'#e9eee5',mark:'λ',url:'https://openstax.org/books/university-physics-volume-1/pages/1-introduction'},
-      {id:'python',title:'Introduction to Python Programming',coverTitle:'Python<br>Programming',subject:'Computing',subtitle:'Programming · OpenStax',description:'Practise problem solving with variables, loops, functions and the building blocks of Python.',topic:'python coding programming functions loops variables',color:'#324e68',stage:'#e5edf1',mark:'&lt;/&gt;',url:'https://openstax.org/books/introduction-python-programming/pages/1-introduction'},
-      {id:'statistics',title:'Introductory Statistics',coverTitle:'Introductory<br>Statistics',subject:'Mathematics',subtitle:'Second edition · OpenStax',description:'Make sense of data, probability, confidence intervals and statistical testing.',topic:'statistics data probability distributions hypothesis testing',color:'#6c627b',stage:'#eee9f0',mark:'Σ',url:'https://openstax.org/books/introductory-statistics-2e/pages/1-introduction'},
-      {id:'business',title:'Introduction to Business',coverTitle:'Introduction<br>to Business',subject:'Business',subtitle:'Second edition · OpenStax',description:'Get to know management, marketing, finance and how organisations make decisions.',topic:'business management finance marketing accounting entrepreneurship',color:'#87672f',stage:'#f4eddf',mark:'&amp;',url:'https://openstax.org/books/introduction-business-2e/pages/1-introduction'}
-    ];
+    const books = [];
 const grid = document.querySelector('#book-grid');
 const search = document.querySelector('#book-search');
 const clearSearch = document.querySelector('#clear-search');
@@ -78,14 +71,8 @@ function createCard(book) {
   coverTitle.style.whiteSpace = 'pre-line';
   cover.append(make('small', '', 'OpenStax · Free to read'), coverTitle,
     make('span', 'cover-mark', book.mark.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')));
-  const coverImg = make('img', 'book-cover-img');
-  coverImg.src = 'assets/books/' + book.id + '.png';
-  coverImg.alt = book.title + ' — official OpenStax book cover';
-  coverImg.loading = 'lazy';
-  coverImg.decoding = 'async';
-  coverImg.onerror = () => coverImg.remove();
   cover.setAttribute('aria-hidden', 'true');
-  stage.append(coverImg, cover);
+  stage.append(cover);
   const save = make('button', 'save');
   save.type = 'button';
   save.dataset.save = book.id;
@@ -116,12 +103,10 @@ function createCard(book) {
 }
 function createEmpty() {
   const empty = make('div', 'empty');
-  const noSavedBooks = savedOnly && !saved.size;
-  const reset = make('button', 'btn outline', 'Show all books');
-  reset.type = 'button';
-  reset.addEventListener('click', resetFilters);
-  empty.append(make('h2', '', noSavedBooks ? 'Your reading shelf starts here.' : 'No books match your filters.'),
-    make('p', '', noSavedBooks ? 'Save a book using its bookmark button, then find it here.' : 'Try another title, topic or subject.'), reset);
+  const post = make('a', 'btn outline', 'Post an item');
+  post.href = 'upload.html';
+  empty.append(make('h2', '', 'No books yet'),
+    make('p', '', 'No books have been added yet. Be the first student to post one.'), post);
   return empty;
 }
 function renderChips() {

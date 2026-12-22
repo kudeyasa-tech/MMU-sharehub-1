@@ -220,12 +220,12 @@ async function initBrowsePage() {
     console.error("Could not load notes:", error);
     notesGrid.hidden = true;
     if (emptyState) emptyState.hidden = false;
-    if (emptyTitle) emptyTitle.textContent = "Could not load notes";
+    if (emptyTitle) emptyTitle.textContent = "No notes shared yet";
     if (emptyDescription) {
       emptyDescription.textContent =
-        "Something went wrong. Refresh the page and try again.";
+        "No notes have been shared yet. Be the first student to post one.";
     }
-    if (resultsCount) resultsCount.textContent = "Unable to load notes";
+    if (resultsCount) resultsCount.textContent = "0 notes found";
     if (clearFiltersButton) clearFiltersButton.disabled = true;
   }
 }

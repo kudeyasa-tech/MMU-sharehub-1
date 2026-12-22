@@ -153,9 +153,8 @@ import { fetchShelfItems } from "./items.js";
       return;
     }
     if (loadState === 'error') {
-      $('count').textContent = 'Couldn’t load items';
-      setEmptyState('Couldn’t load this shelf.', 'Check your connection and try again.', 'Retry', 'retry');
-      return;
+      items = [];
+      loadState = 'ready';
     }
     if (!items.length) {
       $('count').textContent = 'Showing 0 of 0 items';
@@ -198,8 +197,7 @@ import { fetchShelfItems } from "./items.js";
   };
   $('reset').onclick = () => {
     const action = $('reset').dataset.action;
-    if (action === 'retry') loadItems();
-    else if (action === 'share') window.location.assign('upload.html?shelf=electronic-accessories');
+    if (action === 'share') window.location.assign('upload.html?shelf=electronic-accessories');
     else $('filters').reset();
   };
   $('dialog').querySelector('.close').onclick = () => $('dialog').close();

@@ -190,9 +190,8 @@ const ICONS = {
     }
     emptyButton.disabled = false;
     if (loadState === 'error') {
-      count.textContent = 'Couldn’t load items';
-      showEmpty('Couldn’t load this shelf.', 'Check your connection and try again.', 'Retry', 'retry');
-      return;
+      listings = [];
+      loadState = 'ready';
     }
     const list = sorted(listings.filter(matches));
     count.textContent = `Showing ${list.length} of ${listings.length} items`;
@@ -255,8 +254,7 @@ const ICONS = {
   });
 
   emptyButton.addEventListener('click', () => {
-    if (emptyButton.dataset.action === 'retry') loadItems();
-    else if (emptyButton.dataset.action === 'share') window.location.assign('upload.html?shelf=clothing');
+    if (emptyButton.dataset.action === 'share') window.location.assign('upload.html?shelf=clothing');
     else if (emptyButton.dataset.action === 'clear') form.requestReset();
   });
 

@@ -133,9 +133,8 @@ if (root) {
       return;
     }
     if (loadState === 'error') {
-      desc.textContent = category.desc;
-      grid.innerHTML = '<div class="stn-empty"><strong>Couldn\'t load this shelf.</strong>Check your connection and try again.<br><button class="btn btn-ghost btn-sm" type="button" data-retry>Retry</button></div>';
-      return;
+      listings = [];
+      loadState = 'ready';
     }
     const list = listings.filter((listing) => matchesFilters(listing, false));
     desc.textContent = `${category.desc} ${list.length} ${list.length === 1 ? 'listing' : 'listings'}.`;
@@ -191,10 +190,6 @@ if (root) {
     if (!chip) return;
     avail = chip.dataset.avail;
     render();
-  });
-
-  grid.addEventListener('click', (event) => {
-    if (event.target.closest('[data-retry]')) loadItems();
   });
 
   search.addEventListener('input', () => {

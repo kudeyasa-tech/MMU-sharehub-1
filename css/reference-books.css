@@ -102,9 +102,7 @@ select:hover{border-color:var(--stamp)}
 .card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--rule);background:var(--sheet);transition:border-color 160ms,box-shadow 160ms}
 .card:hover{border-color:var(--stamp);box-shadow:4px 4px 0 var(--paper-deep)}
 .cover-stage{position:relative;aspect-ratio:3/4;max-height:320px;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--paper);border-bottom:1px solid var(--rule);isolation:isolate;overflow:hidden}
-.book-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--paper);z-index:1;transition:transform .35s ease}
-.card:hover .book-cover-img{transform:scale(1.05)}
-@media (prefers-reduced-motion:reduce){.book-cover-img{transition:none}.card:hover .book-cover-img{transform:none}}
+
 .cover-stage:before,.cover-stage:after{content:'';position:absolute;border:1px solid var(--rule);border-radius:50%;z-index:-1}
 .cover-stage:before{width:180px;height:180px;bottom:-60px}
 .cover-stage:after{width:130px;height:130px;bottom:-38px}

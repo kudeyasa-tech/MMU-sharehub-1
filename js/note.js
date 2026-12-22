@@ -280,7 +280,7 @@ async function init() {
     await loadRelatedNotes(note);
   } catch (error) {
     console.error("Could not load the note:", error);
-    renderError("Could not load notes", "Please refresh the page and try again.");
+    renderError("Note not found", "This note may have been removed by its uploader.");
   }
 }
 

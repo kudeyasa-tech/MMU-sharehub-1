@@ -355,8 +355,8 @@ if (recentNotesGrid) {
     console.error("Could not load recent notes:", error);
     recentNotesGrid.innerHTML = `
       <div class="empty-state">
-        <h3>Notes could not be loaded</h3>
-        <p>Please refresh the page and try again.</p>
+        <h3>No notes yet</h3>
+        <p>Be the first student to share a set of notes.</p>
       </div>
     `;
   }
