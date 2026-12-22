@@ -180,6 +180,8 @@ function render({ historyMode = 'replace' } = {}) {
     `${row.title} ${row.category} ${row.description}`.toLocaleLowerCase('en-MY').includes(query));
   const shownCount = filtered.length + postedFiltered.length;
   count.textContent = `Showing ${shownCount} of ${books.length + postedBooks.length} items`;
+  const badge = document.querySelector('#ref-count-badge');
+  if (badge) badge.textContent = count.textContent;
   document.querySelector('#saved-count').textContent = saved.size;
   savedToggle.setAttribute('aria-pressed', String(savedOnly));
   document.querySelectorAll('[data-subject]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subject === subject)));

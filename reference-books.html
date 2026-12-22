@@ -85,24 +85,31 @@
   </header>
   <main id="main">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://mmu-sharehub-1.vercel.app/index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Reference Books</span><span class="page-label">Your next chapter starts here</span></nav>
-      <section class="hero" aria-labelledby="page-title">
-        <div><p class="eyebrow"><svg aria-hidden="true"><use href="#icon-book"/></svg>The student reading room</p><h1 id="page-title">Reference <em>Books.</em></h1><p class="intro">Good notes get you started. A good book takes you further. Find a fresh perspective on the subjects you’re studying.</p>
-          <form class="search-form" role="search" novalidate><label class="sr-only" for="book-search">Search books by title or topic</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="book-search" name="q" type="search" placeholder="Search a book, subject or topic…" autocomplete="off"><button class="clear-search" id="clear-search" type="button" aria-label="Clear search" title="Clear search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="btn" type="submit">Find a book</button></form>
-          <p class="hero-meta"><svg aria-hidden="true"><use href="#icon-book"/></svg>Open a book. Find your next idea. All free to read.</p>
-        </div>
-        <div class="book-scene" aria-hidden="true"><div class="hero-book"><small>The study shelf</small><span>Computer<br>Science</span><small>Read · Learn</small></div><div class="hero-book"><small>A new perspective</small><span>Calculus<br>&amp; ideas</span><small>Explore more</small></div><div class="hero-book"><small>Beyond the notes</small><span>Business<br>essentials</span><small>Keep curious</small></div><span class="shelf-caption">A little further reading</span></div>
-      </section>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Reference Books</span></nav>
     </div>
-    <section class="library" aria-label="Reference book library"><div class="wrap"><div class="library-heading"><h2>Explore the shelves</h2><p>No books have been added yet.</p></div>
+    <section class="library" aria-label="Reference book library"><div class="wrap">
+      <header class="library-hero">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> COMMUNITY SHELF</span>
+          <h1 class="library-title">Reference Books</h1>
+          <p class="library-sub">Textbooks and reading shared by MMU students. Search, save a title, or open a discussion about it.</p>
+        </div>
+        <div class="shelf-head-actions">
+          <span class="shelf-count-badge" id="ref-count-badge" role="status" aria-live="polite">Showing 0 of 0 items</span>
+          <a class="btn btn-primary btn-sm" href="upload.html?shelf=reference-books">Post an item</a>
+        </div>
+      </header>
+      <div class="ref-search-row">
+        <form class="search-form" role="search" novalidate><label class="sr-only" for="book-search">Search books by title or topic</label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="book-search" name="q" type="search" placeholder="Search a book, subject or topic…" autocomplete="off"><button class="clear-search" id="clear-search" type="button" aria-label="Clear search" title="Clear search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="btn" type="submit">Find a book</button></form>
+      </div>
       <div class="filter-row"><div class="subject-tabs" role="group" aria-label="Filter books by subject"><button type="button" data-subject="all" aria-pressed="true">All subjects</button><button type="button" data-subject="Computing" aria-pressed="false">Computing</button><button type="button" data-subject="Mathematics" aria-pressed="false">Mathematics</button><button type="button" data-subject="Engineering" aria-pressed="false">Engineering</button><button type="button" data-subject="Business" aria-pressed="false">Business</button></div><button type="button" class="saved-toggle" id="saved-toggle" aria-pressed="false" title="Show books saved on this device"><svg aria-hidden="true"><use href="#icon-save"/></svg>Saved books <span class="saved-count" id="saved-count">0</span></button></div>
-      <div class="filter-chips" id="active-filters" aria-label="Active filters" hidden></div><p class="storage-warning" id="storage-warning" role="status" hidden></p><div class="results-toolbar"><p id="results-count" role="status" aria-live="polite">6 reference books</p><div class="sort"><label for="sort">Sort by</label><select id="sort" aria-label="Sort books"><option value="featured">Featured first</option><option value="title">Title A–Z</option><option value="subject">Subject A–Z</option></select></div></div>
+      <div class="filter-chips" id="active-filters" aria-label="Active filters" hidden></div><p class="storage-warning" id="storage-warning" role="status" hidden></p><div class="results-toolbar"><p id="results-count" role="status" aria-live="polite">Showing 0 of 0 items</p><div class="sort"><label for="sort">Sort by</label><select id="sort" aria-label="Sort books"><option value="featured">Featured first</option><option value="title">Title A–Z</option><option value="subject">Subject A–Z</option></select></div></div>
       <div class="grid" id="book-grid"></div>
       <noscript><p>This library uses JavaScript for search and filters. You can still <a href="https://openstax.org/subjects" target="_blank" rel="noopener noreferrer">browse free books on OpenStax</a>.</p></noscript>
       <div class="collection-note"><svg aria-hidden="true"><use href="#icon-info"/></svg><p>New books will appear here once they are added. Be the first student to post one.</p></div>
     </div></section>
   </main>
-  <footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="https://mmu-sharehub-1.vercel.app/index.html"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-book"/></svg></span>MMU ShareHub</a><p>A student-run sharing hub for notes, books and everything else worth passing on.</p></div><a class="footer-link" href="https://mmu-sharehub-1.vercel.app/browse.html">Explore the hub</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> MMU ShareHub. Built for students.</span><span>Student project · Not an official MMU service</span></div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="index.html"><span class="brand-mark"><svg aria-hidden="true"><use href="#icon-book"/></svg></span>MMU ShareHub</a><p>A student-run sharing hub for notes, books and everything else worth passing on.</p></div><a class="footer-link" href="browse.html">Explore the hub</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> MMU ShareHub. Built for students.</span><span>Student project · Not an official MMU service</span></div></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="js/main.js"></script>
   <script type="module" src="js/reference-books.js"></script>

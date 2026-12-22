@@ -303,7 +303,7 @@
 }
 
 
-#stn .stn-tools select {
+#stationery .stn-tools select {
   height: 38px; padding: 0 30px 0 10px;
   border: 1px solid var(--rule-dark); border-radius: 0;
   appearance: none; cursor: pointer;
@@ -311,13 +311,13 @@
   background-repeat: no-repeat; background-position: right 9px center; background-size: 13px;
   color: var(--ink); font: 400 .82rem var(--font-text);
 }
-#stn .stn-tools select:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
-#stn .stn-clear {
+#stationery .stn-tools select:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+#stationery .stn-clear {
   min-height: 38px; padding: 0 2px; border: 0; background: none;
   color: var(--pen); font-size: .74rem; font-weight: 600; text-decoration: underline; white-space: nowrap;
 }
-#stn .stn-actions { display: flex; gap: 8px; margin-top: 12px; }
-#stn .stn-actions .btn { flex: 1; min-width: 0; padding-inline: 7px; }
+#stationery .stn-actions { display: flex; gap: 8px; margin-top: 12px; }
+#stationery .stn-actions .btn { flex: 1; min-width: 0; padding-inline: 7px; }
 
 @media (max-width: 600px) {
   #stationery { padding: 26px 0 44px; }
