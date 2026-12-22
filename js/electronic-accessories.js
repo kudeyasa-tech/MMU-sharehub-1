@@ -10,6 +10,7 @@ import { fetchShelfItems } from "./items.js";
   const fields = ['category', 'condition', 'status'];
   let items = [];
   let loadState = 'loading';
+  let lastTrigger = null;
 
   function availLabel(value) {
     const v = String(value || 'free').toLowerCase();
@@ -100,6 +101,7 @@ import { fetchShelfItems } from "./items.js";
       button.type = 'button';
       button.setAttribute('aria-label', 'View details for ' + item.name);
       button.onclick = () => {
+        lastTrigger = button;
         $('detail').replaceChildren(card(item, true));
         $('dialog').showModal();
       };
@@ -203,6 +205,7 @@ import { fetchShelfItems } from "./items.js";
   };
   $('dialog').querySelector('.close').onclick = () => $('dialog').close();
   $('dialog').onclick = (event) => { if (event.target === $('dialog')) $('dialog').close(); };
+  $('dialog').addEventListener('close', () => { if (lastTrigger) lastTrigger.focus(); });
 
   loadItems();
 })();

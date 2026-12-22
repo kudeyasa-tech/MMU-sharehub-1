@@ -38,7 +38,6 @@ function showMessage(text, type = "info") {
   if (!reportMessage) return;
   reportMessage.textContent = text;
   reportMessage.classList.add("is-visible");
-  reportMessage.classList.remove("is-success");
   reportMessage.classList.toggle("is-error", type === "error");
   reportMessage.classList.toggle("is-success", type === "success");
 }

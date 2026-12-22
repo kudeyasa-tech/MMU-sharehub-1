@@ -45,10 +45,19 @@ function setStatus(message) {
 }
 
 function friendlyError(error) {
-  if (String(error?.message || "").includes("student_directory")) {
+  const message = String(error?.message || "");
+  const lower = message.toLowerCase();
+
+  if (message.includes("student_directory")) {
     return "The messages tables are not set up yet. Run supabase/migrations/0002_direct_messages.sql in the Supabase SQL Editor.";
   }
-  return error?.message || "Something went wrong. Please try again.";
+  if (lower.includes("duplicate")) {
+    return "That conversation already exists. Open it from the list.";
+  }
+  if (error?.code === "42501" || lower.includes("row level security")) {
+    return "The database rejected the request. Check the messages migration and its policies.";
+  }
+  return "Something went wrong with messages. Please try again.";
 }
 
 function otherParticipant(conversation) {
@@ -61,11 +70,9 @@ function nameOf(id) {
 
 function formatTime(value) {
   if (!value) return "";
-  try {
-    return new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    return "";
-  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
 async function loadDirectory() {

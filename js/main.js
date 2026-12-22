@@ -391,7 +391,7 @@ watchAuthState((user, meta) => {
 
 /* Confirmation after a successful upload. */
 if (new URLSearchParams(window.location.search).get("published") === "1") {
-  showToast("Your note is on the shelf. Thanks for sharing it.");
+  showToast("Your upload is on the shelf. Thanks for sharing it.");
 }
 
 /* Log out from any page that shows the button. */
@@ -420,6 +420,15 @@ document.querySelectorAll("[data-logout]").forEach((button) => {
 
 const recentNotesGrid = document.getElementById("recent-notes");
 
+function emptyNotesHtml() {
+  return `
+    <div class="empty-state">
+      <h3>No notes yet</h3>
+      <p>Be the first student to share a set of notes.</p>
+    </div>
+  `;
+}
+
 if (recentNotesGrid) {
   try {
     const notes = await getNotes();
@@ -430,20 +439,10 @@ if (recentNotesGrid) {
       .join("");
 
     if (recentNotes.length === 0) {
-      recentNotesGrid.innerHTML = `
-        <div class="empty-state">
-          <h3>No notes yet</h3>
-          <p>Be the first student to share a set of notes.</p>
-        </div>
-      `;
+      recentNotesGrid.innerHTML = emptyNotesHtml();
     }
   } catch (error) {
     console.error("Could not load recent notes:", error);
-    recentNotesGrid.innerHTML = `
-      <div class="empty-state">
-        <h3>No notes yet</h3>
-        <p>Be the first student to share a set of notes.</p>
-      </div>
-    `;
+    recentNotesGrid.innerHTML = emptyNotesHtml();
   }
 }

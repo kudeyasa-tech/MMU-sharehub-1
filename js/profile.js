@@ -209,7 +209,6 @@ editForm?.addEventListener("submit", async (event) => {
     const updated = await updateNote(editingNoteId, patch);
     myNotes = myNotes.map((note) => (note.id === updated.id ? updated : note));
     renderNotes();
-  await loadMyItems(user);
     editDialog?.close();
     showToast("Note details updated.");
   } catch (error) {
@@ -332,8 +331,9 @@ function renderItems() {
       const shelf = escapeHtml(SHELF_LABELS[item.shelf] || item.shelf || "");
       const status = item.status || "Available";
       const claimed = ["Claimed", "Swapped"].includes(status);
-      const photo = item.image_url
-        ? `<img class="profile-item-thumb" src="${escapeHtml(item.image_url)}" alt="${title}" loading="lazy" onerror="this.remove()">`
+      const photoUrl = safeFileUrl(item.image_url);
+      const photo = photoUrl
+        ? `<img class="profile-item-thumb" src="${escapeHtml(photoUrl)}" alt="${title}" loading="lazy" onerror="this.remove()">`
         : "";
       return `
         <div class="profile-note-row" data-item-row="${escapeHtml(item.id)}">
@@ -467,6 +467,7 @@ watchAuthState(async (user) => {
     myNotes = [];
   }
   renderNotes();
+  await loadMyItems(user);
 
   const name =
     profile?.name ||

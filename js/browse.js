@@ -101,13 +101,14 @@ function showSkeletons() {
   ).join("");
 }
 
+/** True when the student has narrowed the list in any way. */
+function hasActiveFilters(filters) {
+  return Boolean(filters.query || filters.subject || filters.faculty || filters.year);
+}
+
 /** Render the filtered notes. */
 function renderNotes(notes, filters) {
   if (!notesGrid || !emptyState || !resultsCount) return;
-
-  const hasFilters = Boolean(
-    filters.query || filters.subject || filters.faculty || filters.year
-  );
 
   if (notes.length === 0) {
     notesGrid.innerHTML = "";
@@ -149,10 +150,7 @@ function applyFilters({ updateUrl = true } = {}) {
   if (updateUrl) syncUrl(filters);
 
   if (clearFiltersButton) {
-    const hasFilters = Boolean(
-      filters.query || filters.subject || filters.faculty || filters.year
-    );
-    clearFiltersButton.disabled = !hasFilters;
+    clearFiltersButton.disabled = !hasActiveFilters(filters);
   }
 }
 

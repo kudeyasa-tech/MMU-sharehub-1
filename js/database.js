@@ -75,7 +75,7 @@ export async function getNotes() {
 export async function getNoteById(id) {
   const key = String(id || "");
 
-  if (!isUuid(key)) {
+  if (!isUuid(key) || !isSupabaseConfigured) {
     return undefined;
   }
 
@@ -167,7 +167,7 @@ export async function hasReported(noteId, reporterId) {
     .limit(1);
 
   if (error) throw error;
-  return data.length > 0;
+  return (data || []).length > 0;
 }
 
 /**

@@ -7,7 +7,8 @@
 
 import { getNotes } from "./database.js";
 import { fetchShelfItems, postedLabel } from "./items.js";
-import { createNoteCard, escapeHtml } from "./notes.js";
+import { createNoteCard, escapeHtml, getInitials } from "./notes.js";
+import { safeFileUrl } from "./security.js";
 
 const form = document.getElementById("search-form");
 const input = document.getElementById("search-q");
@@ -37,18 +38,14 @@ function matches(query, values) {
   return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.includes(word));
 }
 
-function initials(name) {
-  return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2)
-    .map((w) => w[0].toUpperCase()).join("") || "?";
-}
-
 function itemCard(item, shelfLabel) {
   const tags = [item.category, item.size ? `Size ${item.size}` : "", item.campus || ""]
     .filter(Boolean)
     .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
     .join("");
-  const image = item.image_url
-    ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.remove()">`
+  const imageUrl = safeFileUrl(item.image_url);
+  const image = imageUrl
+    ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.remove()">`
     : "";
   const messageUrl = `messages.html?item=${encodeURIComponent(item.shelf + ":" + item.id)}&title=${encodeURIComponent(item.title)}`;
   return `
@@ -61,7 +58,7 @@ function itemCard(item, shelfLabel) {
         <p class="note-card__faculty">${escapeHtml(item.condition || "")}${item.condition && item.pickup ? " · " : ""}${escapeHtml(item.pickup || "")}</p>
       </div>
       <div class="note-card__meta">
-        <span class="avatar avatar--tone-0" aria-hidden="true">${escapeHtml(initials(item.uploader_name))}</span>
+        <span class="avatar avatar--tone-0" aria-hidden="true">${escapeHtml(getInitials(item.uploader_name))}</span>
         <span class="note-card__uploader"><small>Shared by</small><strong>${escapeHtml(item.uploader_name || "Student")}</strong></span>
         <time class="note-card__date">${escapeHtml(postedLabel(item.created_at))}</time>
       </div>
@@ -85,7 +82,7 @@ function groupHtml(label, href, cards) {
 }
 
 function render() {
-  const query = input.value.trim();
+  const query = input?.value.trim() || "";
   const noteHits = notes.filter((note) => matches(query, [
     note.title, note.subject, note.faculty, note.year, note.description, note.uploader_name,
   ]));
@@ -109,7 +106,7 @@ function render() {
   }
 
   const totalAll = notes.length + shelfItems.length;
-  countEl.textContent = `Showing ${totalShown} of ${totalAll} items`;
+  if (countEl) countEl.textContent = `Showing ${totalShown} of ${totalAll} items`;
   results.innerHTML = groups.join("");
 
   const isEmpty = totalShown === 0;
@@ -136,10 +133,10 @@ form?.addEventListener("submit", (event) => {
   event.preventDefault();
   render();
   const url = new URL(window.location.href);
-  query_set(url, input.value.trim());
+  setQueryParam(url, input.value.trim());
   window.history.replaceState({}, "", url);
 });
-function query_set(url, value) {
+function setQueryParam(url, value) {
   if (value) url.searchParams.set("q", value);
   else url.searchParams.delete("q");
 }

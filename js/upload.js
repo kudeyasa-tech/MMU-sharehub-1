@@ -17,6 +17,7 @@ import { createNote } from "./database.js";
 import { getFriendlyErrorMessage } from "./errors.js";
 import { formatFileSize } from "./notes.js";
 import {
+  MAX_FILE_SIZE,
   getFileTypeLabel,
   sanitiseFileName,
   validateNoteFile,
@@ -312,13 +313,12 @@ function fillItemCategories(shelf) {
 function applyShelfMode() {
   const shelf = shelfSelect?.value || "";
   const isItem = Boolean(shelf);
-  itemFields.hidden = !isItem;
+  if (itemFields) itemFields.hidden = !isItem;
   if (itemCategory) itemCategory.required = isItem;
   for (const field of notesOnlyFields) {
     field.hidden = isItem;
     field.querySelectorAll("input, select").forEach((control) => {
-      if (control === fileInput) control.required = !isItem;
-      else control.required = !isItem;
+      control.required = !isItem;
     });
   }
   if (isItem) fillItemCategories(shelf);
@@ -338,15 +338,28 @@ function validateItemPhoto(file) {
   if (!file) return { valid: true };
   const okType = ["image/jpeg", "image/png"].includes(file.type) || /\.(jpe?g|png)$/i.test(file.name);
   if (!okType) return { valid: false, error: "Photo must be a JPG or PNG image." };
-  if (file.size > 20 * 1024 * 1024) return { valid: false, error: "Photo must be under 20 MB." };
+  if (file.size > MAX_FILE_SIZE) return { valid: false, error: "Photo must be under 20 MB." };
   return { valid: true };
+}
+
+let previewObjectUrl = null;
+
+function clearPhotoPreview() {
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+  }
+  if (itemPhotoPreview) {
+    itemPhotoPreview.removeAttribute("src");
+    itemPhotoPreview.hidden = true;
+  }
 }
 
 itemPhoto?.addEventListener("change", () => {
   clearMessage();
   const file = itemPhoto.files?.[0];
   if (!file) {
-    itemPhotoPreview.hidden = true;
+    clearPhotoPreview();
     itemPhotoSelected.classList.remove("is-visible", "is-error");
     itemPhotoSelected.textContent = "";
     return;
@@ -357,11 +370,13 @@ itemPhoto?.addEventListener("change", () => {
   if (!result.valid) {
     itemPhotoSelected.textContent = result.error;
     itemPhoto.value = "";
-    itemPhotoPreview.hidden = true;
+    clearPhotoPreview();
     return;
   }
   itemPhotoSelected.textContent = `${file.name} · ${formatFileSize(file.size)} · ready to upload`;
-  itemPhotoPreview.src = URL.createObjectURL(file);
+  clearPhotoPreview();
+  previewObjectUrl = URL.createObjectURL(file);
+  itemPhotoPreview.src = previewObjectUrl;
   itemPhotoPreview.alt = `Preview of ${file.name}`;
   itemPhotoPreview.hidden = false;
 });

@@ -34,6 +34,8 @@ const resetConfirmInput = resetForm?.querySelector("[data-password-confirm]");
 
 const params = new URLSearchParams(window.location.search);
 const isResetMode = params.get("reset") === "1";
+const NOT_CONFIGURED_MESSAGE =
+  "Supabase is not configured yet. Paste your project URL and anon key into js/supabase-config.js, then reload the page.";
 
 let isSubmitting = false;
 let redirecting = false;
@@ -133,7 +135,7 @@ function redirectTo(target) {
 
 /* Switch the login card into password-reset mode. */
 if (isResetMode && resetForm) {
-  form.hidden = true;
+  if (form) form.hidden = true;
   resetForm.hidden = false;
   if (setupNotice) setupNotice.hidden = true;
 
@@ -208,7 +210,7 @@ document.querySelectorAll("[data-google-signin]").forEach((button) => {
     if (!isSupabaseConfigured) {
       if (setupNotice) setupNotice.hidden = false;
       showMessage(
-        "Supabase is not configured yet. Paste your project URL and anon key into js/supabase-config.js, then reload the page.",
+        NOT_CONFIGURED_MESSAGE,
         "error",
         resetModeMessage()
       );
@@ -242,7 +244,7 @@ forgotButton?.addEventListener("click", async () => {
   if (!isSupabaseConfigured) {
     if (setupNotice) setupNotice.hidden = false;
     showMessage(
-      "Supabase is not configured yet. Paste your project URL and anon key into js/supabase-config.js, then reload the page.",
+      NOT_CONFIGURED_MESSAGE,
       "error"
     );
     return;
@@ -270,7 +272,7 @@ form?.addEventListener("submit", async (event) => {
   if (!isSupabaseConfigured) {
     if (setupNotice) setupNotice.hidden = false;
     showMessage(
-      "Supabase is not configured yet. Paste your project URL and anon key into js/supabase-config.js, then reload the page.",
+      NOT_CONFIGURED_MESSAGE,
       "error"
     );
     return;
@@ -332,7 +334,7 @@ resetForm?.addEventListener("submit", async (event) => {
 
   if (!isSupabaseConfigured) {
     showMessage(
-      "Supabase is not configured yet. Paste your project URL and anon key into js/supabase-config.js, then reload the page.",
+      NOT_CONFIGURED_MESSAGE,
       "error",
       resetMessage
     );
