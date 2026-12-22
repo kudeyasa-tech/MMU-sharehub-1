@@ -22,6 +22,7 @@ const body = document.body;
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const siteNav = document.getElementById("site-nav");
+const mobileNav = document.getElementById("nav-mobile");
 
 // Avoid a flash of "Log in" buttons before a saved session is restored.
 if (isSupabaseConfigured) {
@@ -49,6 +50,10 @@ if (navToggle && siteNav) {
   navToggle.addEventListener("click", toggleMobileMenu);
 
   siteNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMobileMenu();
+  });
+
+  mobileNav?.addEventListener("click", (event) => {
     if (event.target.closest("a")) closeMobileMenu();
   });
 
@@ -80,12 +85,93 @@ if (header) {
 
 const currentPage = body.dataset.page;
 if (currentPage) {
-  document.querySelectorAll(".nav-link[data-page]").forEach((link) => {
+  const shelfPages = ["browse", "reference-books", "stationery", "electronic-accessories", "clothing", "other"];
+  document.querySelectorAll(".site-header [data-page]").forEach((link) => {
     if (link.dataset.page === currentPage) {
       link.setAttribute("aria-current", "page");
     }
   });
+  if (shelfPages.includes(currentPage)) {
+    document.querySelectorAll("[data-dropdown-trigger]").forEach((trigger) => {
+      if (trigger.getAttribute("aria-controls") === "browse-menu") {
+        trigger.classList.add("is-nav-active");
+        trigger.setAttribute("aria-current", "page");
+      }
+    });
+  }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Nav dropdowns (Browse shelves + account menu)                              */
+/* -------------------------------------------------------------------------- */
+
+const dropdownWrappers = [...document.querySelectorAll("[data-nav-dropdown]")];
+
+function closeAllDropdowns(except = null) {
+  for (const wrapper of dropdownWrappers) {
+    if (wrapper === except) continue;
+    wrapper.querySelector("[data-dropdown-trigger]")?.setAttribute("aria-expanded", "false");
+    const menu = wrapper.querySelector(".nav-menu");
+    if (menu) menu.hidden = true;
+  }
+}
+
+for (const wrapper of dropdownWrappers) {
+  const trigger = wrapper.querySelector("[data-dropdown-trigger]");
+  const menu = wrapper.querySelector(".nav-menu");
+  if (!trigger || !menu) continue;
+
+  const menuItems = () => [...menu.querySelectorAll("a[href], button")];
+  const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+  const openMenu = () => {
+    closeAllDropdowns(wrapper);
+    trigger.setAttribute("aria-expanded", "true");
+    menu.hidden = false;
+  };
+  const closeMenu = () => {
+    trigger.setAttribute("aria-expanded", "false");
+    menu.hidden = true;
+  };
+
+  trigger.addEventListener("click", () => (isOpen() ? closeMenu() : openMenu()));
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      openMenu();
+      menuItems()[0]?.focus();
+    }
+  });
+  menu.addEventListener("keydown", (event) => {
+    const list = menuItems();
+    const index = list.indexOf(document.activeElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+      trigger.focus();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      list[(index + 1) % list.length]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      list[(index - 1 + list.length) % list.length]?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      list[0]?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      list[list.length - 1]?.focus();
+    } else if (event.key === "Tab") {
+      closeMenu();
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-nav-dropdown]")) closeAllDropdowns();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeAllDropdowns();
+});
 
 /* -------------------------------------------------------------------------- */
 /* Current year in the footer                                                 */
